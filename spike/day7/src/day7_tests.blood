@@ -1,0 +1,59 @@
+namespace day7
+
+// The spike's tests guard the things a renderer regression would silently break:
+// the fixed leaf dimensions, the code-drawn scene layers, the four attributes,
+// and a native raster with opaque pixels in the expected places.
+
+test "the Day 7 leaf has the fixed 1000 by 1280 composition" {
+    let markup = leaf_svg()
+    assert markup.contains("width='1000' height='1280' viewBox='0 0 1000 1280'")
+    assert markup.contains("id='day7Title'")
+    assert markup.contains("Kalaratri")
+    assert markup.contains("Saptami")
+    assert markup.contains("id='sky'")
+    assert markup.contains("id='gold'")
+    assert markup.len() > 150000u64
+}
+
+test "the leaf is drawn from vectors, not embedded images" {
+    let markup = leaf_svg()
+    assert !markup.contains("<image")
+    assert !markup.contains("data:")
+    assert !markup.contains("href=")
+    assert markup.contains("M 124 1092 L 124 346")
+    assert markup.contains("translate(500 1084) scale(0.78)")
+    assert markup.contains("M 492 306 Q 500 297 508 306")
+    assert markup.contains("M 500 185 Q 489 174 504 165")
+}
+
+test "all four arms and all four attributes are present" {
+    let markup = leaf_svg()
+    // Two upper arms and two lower arms, drawn with the 16-unit skin stroke.
+    assert markup.contains("stroke-width='16.0'")
+    // Lower left vajra, lower right cup, upper left spear path, upper right curved blade.
+    assert markup.contains("M -13 34 Q -24 52 -9 68")
+    assert markup.contains("Q 25 8 28 -22")
+    assert markup.contains("M 0 -120 L 0 -74")
+    assert markup.contains("Q 34 -56 14 -8")
+}
+
+test "the native raster is opaque and matches the palette at probe points" {
+    let surface = svg.render(std.bytes.of_str(leaf_svg()), 1000u64, 1280u64)?
+    assert surface.width == 1000u64
+    assert surface.height == 1280u64
+    assert surface.pixels.len() == 4u64 * 1000u64 * 1280u64
+    // Outer background, top left. RGB 23, 18, 16.
+    assert surface.pixels[4 * (10 * 1000 + 10)] == 23u8
+    assert surface.pixels[4 * (10 * 1000 + 10) + 1] == 18u8
+    assert surface.pixels[4 * (10 * 1000 + 10) + 2] == 16u8
+    // Plaque interior, well away from the ignored text layer. RGB 23, 18, 15.
+    assert surface.pixels[4 * (1140 * 1000 + 500)] == 23u8
+    assert surface.pixels[4 * (1140 * 1000 + 500) + 3] == 255u8
+    // Night sky patch clear of stars and motifs at (150, 380).
+    let sky: u64 = 4 * (380 * 1000 + 150)
+    assert surface.pixels[sky + 2] > surface.pixels[sky]
+    // Gold pillar face at (100, 700) is brighter than the ink outline nearby.
+    let pillar: u64 = 4 * (700 * 1000 + 100)
+    assert surface.pixels[pillar] > 100u8
+    assert surface.pixels[pillar + 3] == 255u8
+}

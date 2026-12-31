@@ -1,0 +1,10 @@
+Package {
+    name: "day7"
+    entry: "day7.main"
+    toolchain: "0.0.28"
+    src: "src"
+    deps: [
+        Dep { name: "svg", source: .Blood }
+        Dep { name: "image", source: .Blood }
+    ]
+}
