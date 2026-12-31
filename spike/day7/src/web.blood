@@ -1,0 +1,27 @@
+namespace day7
+
+// WebAssembly boundary for the Day 7 ink pass. The browser allocates RGBA
+// buffers with Blood's wasm allocator and calls these exports directly.
+
+@export("ink_version")
+pub fn ink_version() -> u32 { 8u32 }
+
+@export("ink_reveal")
+pub fn ink_reveal(base: [u8], mut out: [u8], w: u32, h: u32, phase: f32) -> u32 {
+    day7.reveal_leaf(base, mut out, w, h, phase)
+}
+
+@export("ink_prepare")
+pub fn ink_prepare(base: [u8], mut field: [u8], w: u32, h: u32) -> u32 {
+    day7.prepare_field(base, mut field, w, h)
+}
+
+@export("ink_wash")
+pub fn ink_wash(field: [u8], mut out: [u8], pixels: u32, phase: f32) -> u32 {
+    day7.wash_field(field, mut out, pixels, phase)
+}
+
+@export("ink_motes")
+pub fn ink_motes(mut out: [u8], w: u32, h: u32, time: f32) -> u32 {
+    day7.motes(mut out, w, h, time)
+}

@@ -1,0 +1,817 @@
+namespace day7
+
+// Native Day 7 leaf: Kalaratri, Saptami. Every mark below is composed in Blood.
+// The palette and proportions follow preview/art.js; motifs that the native
+// pkg/svg rasterizer cannot express as patterns or clip paths are drawn as
+// explicit geometry so the same SVG works in a browser and in Blood.
+
+const INK: str = "#241b17"
+const GOLD: str = "url(#gold)"
+const CREAM: str = "#f4e6ca"
+const SKIN: str = "#776a72"
+const SARI: str = "#2c2e3e"
+const SARI2: str = "#c9953e"
+const BLOUSE: str = "#742b32"
+const HALO_FILL: str = "#604b28"
+const HALO_CORE: str = "#785e30"
+const HALO_ACCENT: str = "#e3b654"
+
+pub const LEAF_WIDTH: u64 = 1000
+pub const LEAF_HEIGHT: u64 = 1280
+
+priv fn add_rect(mut s: str, x: f64, y: f64, w: f64, h: f64, fill: str, stroke: str, sw: f64) {
+    s.push("<rect x='$x' y='$y' width='$w' height='$h' fill='$fill' stroke='$stroke' stroke-width='$sw'/>")
+}
+
+priv fn add_circle(mut s: str, cx: f64, cy: f64, r: f64, fill: str, stroke: str, sw: f64) {
+    s.push("<circle cx='$cx' cy='$cy' r='$r' fill='$fill' stroke='$stroke' stroke-width='$sw'/>")
+}
+
+priv fn add_ellipse(mut s: str, cx: f64, cy: f64, rx: f64, ry: f64, fill: str, stroke: str, sw: f64) {
+    s.push("<ellipse cx='$cx' cy='$cy' rx='$rx' ry='$ry' fill='$fill' stroke='$stroke' stroke-width='$sw'/>")
+}
+
+priv fn add_path(mut s: str, d: str, fill: str, stroke: str, sw: f64) {
+    s.push("<path d='$d' fill='$fill' stroke='$stroke' stroke-width='$sw'/>")
+}
+
+priv fn qpt_x(x1: f64, x2: f64, x3: f64, t: f64) -> f64 {
+    let u = 1.0 - t
+    u * u * x1 + 2.0 * u * t * x2 + t * t * x3
+}
+
+priv fn qpt_y(y1: f64, y2: f64, y3: f64, t: f64) -> f64 {
+    let u = 1.0 - t
+    u * u * y1 + 2.0 * u * t * y2 + t * t * y3
+}
+
+priv fn defs(mut s: str) {
+    s.push("<defs>
+      <linearGradient id='gold' x1='0' y1='0' x2='0' y2='1'>
+        <stop offset='0' stop-color='#f6dc9d'/><stop offset='.34' stop-color='#d5a343'/>
+        <stop offset='.68' stop-color='#a57428'/><stop offset='1' stop-color='#6c4a1d'/>
+      </linearGradient>
+      <linearGradient id='pillar' x1='0' y1='0' x2='1' y2='0'>
+        <stop offset='0' stop-color='#8f652a'/><stop offset='.34' stop-color='#d5aa55'/>
+        <stop offset='.6' stop-color='#f0cf86'/><stop offset='1' stop-color='#8b6228'/>
+      </linearGradient>
+      <linearGradient id='sky' gradientUnits='userSpaceOnUse' x1='0' y1='80' x2='0' y2='1092'>
+        <stop offset='0' stop-color='#424669'/><stop offset='.52' stop-color='#2b2e4a'/>
+        <stop offset='1' stop-color='#17192a'/>
+      </linearGradient>
+      <linearGradient id='floor' x1='0' y1='0' x2='0' y2='1'>
+        <stop offset='0' stop-color='#262a40'/><stop offset='1' stop-color='#151625'/>
+      </linearGradient>
+    </defs>")
+}
+
+priv fn frame(mut s: str) {
+    s.push("<rect width='1000' height='1280' fill='#171210'/>")
+    s.push("<rect x='22' y='22' width='956' height='1236' fill='#6e2b22' stroke='$INK' stroke-width='5'/>")
+    s.push("<rect x='32' y='32' width='936' height='1216' fill='none' stroke='#d8ae5c' stroke-width='2'/>")
+    s.push("<rect x='42' y='42' width='916' height='1196' fill='none' stroke='$INK' stroke-width='2'/>")
+    s.push("<rect x='52' y='52' width='896' height='1180' fill='#17120f' stroke='$INK' stroke-width='3'/>")
+    let x: i64 = 64
+    while x < 936 {
+        add_path(mut s, "M ${x} 62 l 8 -6 l 8 6 l -8 6 Z", "#c5953a", INK, 0.9)
+        add_path(mut s, "M ${x} 1228 l 8 -6 l 8 6 l -8 6 Z", "#c5953a", INK, 0.9)
+        x = x + 32
+    }
+    let y: i64 = 88
+    while y < 1200 {
+        add_path(mut s, "M 62 ${y} l 6 8 l -6 8 l -6 -8 Z", "#c5953a", INK, 0.9)
+        add_path(mut s, "M 938 ${y} l 6 8 l -6 8 l -6 -8 Z", "#c5953a", INK, 0.9)
+        y = y + 32
+    }
+    // Wall field with a restrained vine grid instead of an SVG pattern.
+    s.push("<rect x='70' y='70' width='860' height='1042' fill='#262736' stroke='$INK' stroke-width='3.5'/>")
+    let wy: i64 = 102
+    while wy < 1090 {
+        let wx: i64 = 86
+        while wx < 930 {
+            if (wx + wy) % 64 == 0 {
+                add_path(mut s, "M ${wx} ${wy} q 6 -8 12 0 q -6 8 -12 0", "none", "#4a4052", 1.2)
+            } else {
+                add_circle(mut s, wx.to_f64(), wy.to_f64(), 1.4, "#4a4052", "none", 0.0)
+            }
+            wx = wx + 31
+        }
+        wy = wy + 31
+    }
+    // Corner flowers.
+    corner_flower(mut s, 86.0, 86.0)
+    corner_flower(mut s, 914.0, 86.0)
+}
+
+priv fn corner_flower(mut s: str, x: f64, y: f64) {
+    s.push("<g transform='translate($x $y)'>")
+    add_circle(mut s, 0.0, 0.0, 11.0, "#7c541f", INK, 2.0)
+    add_circle(mut s, 0.0, 0.0, 5.0, "#e3b654", INK, 1.2)
+    let a: i64 = 0
+    while a < 8 {
+        s.push("<ellipse cx='0' cy='-12' rx='3.4' ry='7.5' transform='rotate(${a * 45})' fill='#c18d2f' stroke='$INK' stroke-width='1'/>")
+        a = a + 1
+    }
+    s.push("</g>")
+}
+
+priv fn arch_path() -> str {
+    "M 124 1092 L 124 346 C 124 254 186 194 274 168 C 352 145 422 136 462 114 C 480 104 491 98 500 88 C 509 98 520 104 538 114 C 578 136 648 145 726 168 C 814 194 876 254 876 346 L 876 1092 Z"
+}
+
+priv fn arch(mut s: str) {
+    let d = arch_path()
+    add_path(mut s, d, "url(#sky)", INK, 19.0)
+    add_path(mut s, d, "none", GOLD, 12.5)
+    add_path(mut s, d, "none", "#f8e2a9", 2.0)
+}
+
+priv fn stars(mut s: str, seed: i64, count: i64, xmax: i64, ymax: i64) {
+    let i: i64 = 0
+    while i < count {
+        let x = 128 + ((i * 137 + seed * 3) % xmax)
+        let y = 104 + ((i * 97 + seed * 5) % ymax)
+        if !(x > 206 && x < 326 && y < 294) {
+            let r = 1.4 + ((i * 7 + seed) % 3).to_f64() * 0.55
+            add_circle(mut s, x.to_f64(), y.to_f64(), r, "#f1d894", "none", 0.0)
+        }
+        i = i + 1
+    }
+}
+
+priv fn night(mut s: str) {
+    // The waning eclipse that gives Saptami its moonless darkness.
+    add_circle(mut s, 262.0, 224.0, 48.0, "#f0e3bd", INK, 3.0)
+    add_circle(mut s, 282.0, 210.0, 42.0, "#20243e", "none", 0.0)
+    add_circle(mut s, 274.0, 240.0, 6.0, "#d7c9a4", "none", 0.0)
+    stars(mut s, 7, 42, 718, 410)
+    add_path(mut s, "M 110 610 Q 140 566 196 574 Q 238 548 290 578 Q 330 576 350 614 Q 314 648 252 638 Q 190 664 140 636 Q 110 634 110 610 Z", "#2e2947", "none", 0.0)
+    add_path(mut s, "M 890 520 Q 858 480 810 492 Q 770 470 726 498 Q 690 500 676 530 Q 710 558 764 550 Q 818 574 864 548 Q 888 544 890 520 Z", "#2e2947", "none", 0.0)
+    lotus_pond(mut s, 188.0, 972.0, false)
+    lotus_pond(mut s, 812.0, 972.0, true)
+    // Low fireflies over the lotus pond.
+    let i: i64 = 0
+    while i < 14 {
+        let x = 150 + ((i * 109 + 31) % 690)
+        let y = 704 + ((i * 73 + 19) % 220)
+        let r = 2.0 + ((i * 3) % 3).to_f64() * 0.7
+        add_circle(mut s, x.to_f64(), y.to_f64(), r, "#f1cf7c", "none", 0.0)
+        i = i + 1
+    }
+}
+
+priv fn lotus_flower(mut s: str, x: f64, y: f64, sc: f64, c1: str, c2: str) {
+    s.push("<g transform='translate($x $y) scale($sc)'>")
+    let i: i64 = 0
+    while i < 8 {
+        s.push("<ellipse cx='0' cy='-22' rx='10' ry='25' transform='rotate(${i * 45})' fill='$c1' stroke='$INK' stroke-width='2.6'/>")
+        i = i + 1
+    }
+    let j: i64 = 0
+    while j < 8 {
+        s.push("<ellipse cx='0' cy='-13' rx='6.5' ry='17' transform='rotate(${j.to_f64() * 45.0 + 22.5})' fill='$c2' stroke='$INK' stroke-width='2.2'/>")
+        j = j + 1
+    }
+    add_circle(mut s, 0.0, 0.0, 9.0, "#b9822e", INK, 2.4)
+    add_circle(mut s, 0.0, 0.0, 4.0, CREAM, "none", 0.0)
+    s.push("</g>")
+}
+
+priv fn lotus_pond(mut s: str, x: f64, y: f64, flip: bool) {
+    let sx: f64 = if flip { -0.78 } else { 0.78 }
+    s.push("<g transform='translate($x $y) scale($sx 0.78)'>")
+    add_ellipse(mut s, 0.0, 0.0, 62.0, 16.0, "#2d6a63", INK, 2.8)
+    add_path(mut s, "M 0 0 L 54 -8 M -70 12 Q -40 22 -10 14 M 14 16 Q 42 24 72 12", "none", "#bfe0d3", 1.8)
+    add_path(mut s, "M -42 4 Q -30 -20 -4 -12 Q 10 -32 34 -14 Q 50 -10 44 4 Z", "#3d7b5c", INK, 2.6)
+    lotus_flower(mut s, 6.0, -34.0, 0.55, "#e2a7a2", "#f2daa0")
+    s.push("</g>")
+}
+
+priv fn floor_and_rug(mut s: str) {
+    add_rect(mut s, 124.0, 986.0, 752.0, 106.0, "url(#floor)", INK, 2.0)
+    // Floor tile lines.
+    let i: i64 = 0
+    while i < 11 {
+        let x = 148 + i * 70
+        add_path(mut s, "M ${x} 986 L ${x + (500 - x) / 14} 1092", "none", "#343856", 1.0)
+        i = i + 1
+    }
+    add_path(mut s, "M 262 986 L 738 986 L 856 1092 L 144 1092 Z", "#782c24", INK, 4.0)
+    add_path(mut s, "M 278 996 L 722 996 L 824 1082 L 176 1082 Z", "none", GOLD, 3.2)
+    add_path(mut s, "M 288 1002 L 712 1002 L 808 1076 L 192 1076 Z", "none", "#f1d796", 1.3)
+    add_path(mut s, "M 500 1003 L 528 1040 L 500 1078 L 472 1040 Z", HALO_CORE, GOLD, 2.6)
+    add_path(mut s, "M 500 1015 L 516 1040 L 500 1066 L 484 1040 Z", "none", "#f1d796", 1.5)
+    add_circle(mut s, 500.0, 1040.0, 4.0, "#e3b654", "none", 0.0)
+    // Rug field motifs.
+    let k: i64 = 0
+    while k < 5 {
+        let xx = 346 + k * 50
+        add_path(mut s, "M $xx 1020 l 7 9 l -7 9 l -7 -9 Z", "none", "#d59a45", 1.4)
+        add_path(mut s, "M ${1000 - xx} 1020 l 7 9 l -7 9 l -7 -9 Z", "none", "#d59a45", 1.4)
+        k = k + 1
+    }
+    // Fringe.
+    let f: i64 = 0
+    while f < 24 {
+        let fx = 158 + f * 30
+        let fringe: i64 = if f % 2 == 0 { -2 } else { 2 }
+        add_path(mut s, "M $fx 1092 l $fringe 8", "none", GOLD, 2.6)
+        f = f + 1
+    }
+}
+
+priv fn torana_half(mut s: str, x1: f64, y1: f64, x2: f64, y2: f64, sag: f64) {
+    let cx = (x1 + x2) / 2.0
+    let cy = y1 + sag
+    add_path(mut s, "M $x1 $y1 Q $cx $cy $x2 $y2", "none", INK, 7.0)
+    add_path(mut s, "M $x1 $y1 Q $cx $cy $x2 $y2", "none", "#a77a32", 2.8)
+    let i: i64 = 1
+    while i < 16 {
+        let t = i.to_f64() / 16.0
+        let px = qpt_x(x1, cx, x2, t)
+        let py = qpt_y(y1, cy, y2, t)
+        if i % 2 == 0 {
+            let fill = if i % 4 == 0 { "#4e7a50" } else { "#2f5b42" }
+            s.push("<ellipse cx='$px' cy='${py + 2.0}' rx='5.2' ry='13.5' fill='$fill' stroke='$INK' stroke-width='1.5'/>")
+            let bloom = if i % 4 == 0 { "#e0a139" } else { "#d58a2d" }
+            add_circle(mut s, px, py + 15.0, 7.2, bloom, INK, 1.8)
+            add_circle(mut s, px - 2.0, py + 13.0, 2.1, "#f3d17e", "none", 0.0)
+        } else {
+            let dy = if i % 4 == 1 { 13.0 } else { -9.0 }
+            s.push("<ellipse cx='$px' cy='${py + dy}' rx='4.5' ry='10.5' fill='#385f43' stroke='$INK' stroke-width='1.3'/>")
+        }
+        i = i + 1
+    }
+}
+
+priv fn drop_bell(mut s: str, x: f64, y: f64, len: f64) {
+    let ey = y + len
+    add_path(mut s, "M $x $y L $x ${ey - 10.0}", "none", INK, 5.0)
+    add_path(mut s, "M $x $y L $x ${ey - 10.0}", "none", GOLD, 2.2)
+    add_path(mut s, "M ${x - 11.0} ${ey - 4.0} Q ${x - 10.0} ${ey - 24.0} $x ${ey - 26.0} Q ${x + 10.0} ${ey - 24.0} ${x + 11.0} ${ey - 4.0} Z", GOLD, INK, 2.2)
+    add_circle(mut s, x, ey + 3.0, 4.0, "#8d3227", INK, 1.4)
+    add_path(mut s, "M $x ${ey + 7.0} l -4 12 l 8 0 Z", "#b4382b", INK, 1.3)
+}
+
+priv fn torana(mut s: str) {
+    torana_half(mut s, 172.0, 148.0, 500.0, 145.0, 64.0)
+    torana_half(mut s, 500.0, 145.0, 828.0, 148.0, 64.0)
+    drop_bell(mut s, 172.0, 148.0, 26.0)
+    drop_bell(mut s, 500.0, 145.0, 32.0)
+    drop_bell(mut s, 828.0, 148.0, 26.0)
+    lotus_flower(mut s, 500.0, 202.0, 0.53, "#dca09b", "#f1d995")
+}
+
+priv fn halo(mut s: str) {
+    s.push("<g transform='translate(500 392)'>")
+    add_circle(mut s, 4.0, 6.0, 186.0, "#1a100d", "none", 0.0)
+    let i: i64 = 0
+    while i < 24 {
+        let fill = if i % 2 == 0 { HALO_ACCENT } else { "#f0d493" }
+        s.push("<ellipse cx='0' cy='-144' rx='11' ry='30' transform='rotate(${i * 15})' fill='$fill' stroke='$INK' stroke-width='1.7'/>")
+        i = i + 1
+    }
+    add_circle(mut s, 0.0, 0.0, 178.0, "none", INK, 9.0)
+    add_circle(mut s, 0.0, 0.0, 178.0, "none", GOLD, 5.5)
+    add_circle(mut s, 0.0, 0.0, 112.0, HALO_CORE, INK, 4.0)
+    add_circle(mut s, 0.0, 0.0, 102.0, HALO_FILL, GOLD, 3.0)
+    add_circle(mut s, 0.0, 0.0, 92.0, "none", "#efd28c", 1.4)
+    let d: i64 = 0
+    while d < 32 {
+        s.push("<circle cx='0' cy='-101' r='2.3' transform='rotate(${d.to_f64() * 11.25})' fill='#f0cf86' stroke='none' stroke-width='0'/>")
+        d = d + 1
+    }
+    s.push("</g>")
+}
+
+priv fn pedestal(mut s: str) {
+    let top: f64 = 886.0
+    let base: f64 = 934.0
+    add_ellipse(mut s, 500.0, base + 50.0, 142.0, 15.0, "#1a100d", "none", 0.0)
+    let i: i64 = 0
+    while i < 9 {
+        let dx = (i - 4).to_f64()
+        let x = 500.0 + dx * 28.0
+        let y = top + 12.0
+        let fill = if i % 2 == 1 { "#e7b75a" } else { SARI2 }
+        s.push("<ellipse cx='$x' cy='$y' rx='23' ry='31' transform='rotate(${dx * 5.0} $x $y)' fill='$fill' stroke='$INK' stroke-width='3'/>")
+        add_path(mut s, "M $x ${top + 26.0} Q ${x + dx * 2.0} ${top + 8.0} $x ${top - 5.0}", "none", INK, 1.4)
+        i = i + 1
+    }
+    let j: i64 = 0
+    while j < 9 {
+        let dx = (j - 4).to_f64()
+        let x = 500.0 + dx * 30.0
+        let y = top + 28.0
+        let fill = if j % 2 == 1 { "#f0deb8" } else { "#dca550" }
+        s.push("<ellipse cx='$x' cy='$y' rx='29' ry='25' transform='rotate(${dx * 4.0} $x $y)' fill='$fill' stroke='$INK' stroke-width='3.2'/>")
+        add_circle(mut s, x, top + 31.0, 4.5, "#a4382c", INK, 1.3)
+        j = j + 1
+    }
+    add_ellipse(mut s, 500.0, top + 2.0, 118.0, 16.0, SARI2, INK, 3.4)
+    // Cloth dots on the seat.
+    let d: i64 = 0
+    while d < 16 {
+        let dx = (d - 8).to_f64() * 13.0
+        let dy = ((d * 7) % 5).to_f64() * 3.0 - 6.0
+        add_circle(mut s, 500.0 + dx, top + 2.0 + dy, 1.4, "#f4d991", "none", 0.0)
+        d = d + 1
+    }
+    add_path(mut s, "M 386 ${top + 2.0} Q 500 ${top - 18.0} 614 ${top + 2.0}", "none", GOLD, 3.2)
+    add_path(mut s, "M 386 ${top + 2.0} Q 500 ${top + 22.0} 614 ${top + 2.0}", "none", INK, 1.6)
+    // Base block.
+    s.push("<rect x='380' y='$base' width='240' height='46' rx='4' fill='#752b22' stroke='$INK' stroke-width='3.8'/>")
+    // Checked inlay, drawn as explicit cells.
+    let r: i64 = 0
+    while r < 4 {
+        let c: i64 = 0
+        while c < 22 {
+            if (r + c) % 2 == 0 {
+                add_rect(mut s, 388.0 + c.to_f64() * 10.2, base + 8.0 + r.to_f64() * 7.2, 6.0, 4.2, "#d6a14d", "none", 0.0)
+            }
+            c = c + 1
+        }
+        r = r + 1
+    }
+    add_path(mut s, "M 382 ${base + 7.0} H 618 M 382 ${base + 39.0} H 618", "none", GOLD, 3.2)
+    add_path(mut s, "M 494 ${base + 23.0} L 500 ${base + 10.0} L 506 ${base + 23.0} L 500 ${base + 36.0} Z", GOLD, INK, 2.0)
+    add_circle(mut s, 500.0, base + 23.0, 5.0, "#8c3227", INK, 1.4)
+    add_circle(mut s, 418.0, base + 23.0, 6.0, GOLD, INK, 1.8)
+    add_circle(mut s, 582.0, base + 23.0, 6.0, GOLD, INK, 1.8)
+    add_path(mut s, "M 412 ${base + 23.0} h 12 M 576 ${base + 23.0} h 12", "none", INK, 1.8)
+}
+
+priv fn donkey(mut s: str) {
+    let body = "#8f857c"
+    let shade = "#6f665e"
+    let dark = "#3a302a"
+    s.push("<g transform='translate(500 1084) scale(0.78)'>")
+    add_ellipse(mut s, 0.0, -4.0, 126.0, 13.0, "#1a100d", "none", 0.0)
+    add_path(mut s, "M -92 -70 Q -130 -64 -132 -26", "none", INK, 9.0)
+    add_path(mut s, "M -92 -70 Q -130 -64 -132 -26", "none", body, 5.0)
+    add_path(mut s, "M -132 -26 Q -140 -8 -128 -6 Q -118 -12 -122 -26 Z", dark, INK, 2.4)
+    add_path(mut s, "M -70 -44 L -72 -7 L -47 -7 L -46 -42 Z", shade, INK, 3.4)
+    add_path(mut s, "M -16 -42 L -18 -7 L 8 -7 L 6 -40 Z", shade, INK, 3.4)
+    add_ellipse(mut s, -30.0, -66.0, 80.0, 38.0, body, INK, 3.8)
+    add_ellipse(mut s, -78.0, -54.0, 30.0, 30.0, shade, INK, 3.0)
+    add_path(mut s, "M 28 -82 Q 52 -108 86 -98 L 96 -58 Q 72 -34 42 -42 Z", body, INK, 3.8)
+    add_path(mut s, "M 30 -46 L 34 -8 L 58 -8 L 52 -44 Z", body, INK, 3.4)
+    add_path(mut s, "M 58 -50 L 80 -10 L 98 -14 L 80 -54 Z", body, INK, 3.4)
+    add_path(mut s, "M 54 -96 L 70 -88 L 66 -70 L 48 -74 Z", dark, INK, 3.0)
+    add_path(mut s, "M 86 -108 L 108 -146 L 120 -140 L 108 -94 Z", body, INK, 3.6)
+    add_path(mut s, "M 94 -110 L 108 -140", "none", "#e3b5aa", 5.0)
+    add_path(mut s, "M 114 -100 L 142 -132 L 150 -124 L 128 -84 Z", body, INK, 3.6)
+    add_path(mut s, "M 123 -98 L 140 -123", "none", "#e3b5aa", 5.0)
+    add_path(mut s, "M 88 -112 Q 108 -122 128 -90 L 134 -62 Q 112 -42 88 -58 Z", body, INK, 3.6)
+    add_ellipse(mut s, 138.0, -66.0, 24.0, 18.0, "#b7aaa0", INK, 3.1)
+    add_ellipse(mut s, 152.0, -64.0, 4.6, 3.6, dark, INK, 1.6)
+    add_path(mut s, "M 128 -56 Q 135 -50 144 -54", "none", INK, 2.0)
+    add_circle(mut s, 113.0, -94.0, 5.4, INK, "none", 0.0)
+    add_circle(mut s, 111.6, -96.0, 1.7, "#fff3da", "none", 0.0)
+    add_path(mut s, "M 104 -80 Q 116 -76 128 -82", "none", GOLD, 4.0)
+    add_path(mut s, "M 118 -116 L 124 -102 L 116 -94", "none", GOLD, 4.0)
+    add_path(mut s, "M 84 -130 Q 88 -112 82 -98 M 90 -128 Q 96 -112 90 -98", "none", dark, 5.0)
+    add_path(mut s, "M 42 -102 Q 68 -120 92 -114 M 44 -86 Q 66 -100 86 -98", "none", "#a4382c", 2.4)
+    add_circle(mut s, 52.0, -102.0, 7.5, GOLD, INK, 2.2)
+    add_circle(mut s, 52.0, -102.0, 2.6, "#8d3227", "none", 0.0)
+    // Saddle cloth with explicit gold dots in place of the browser pattern.
+    add_path(mut s, "M -50 -102 Q -24 -110 4 -102 L 16 -58 Q -16 -42 -54 -56 Z", "#742b32", INK, 3.4)
+    let d: i64 = 0
+    while d < 14 {
+        let dx = -44.0 + (d % 5).to_f64() * 11.0
+        let dy = -94.0 + (d / 5).to_f64() * 12.0
+        add_circle(mut s, dx, dy, 1.5, "#e3b654", "none", 0.0)
+        d = d + 1
+    }
+    add_path(mut s, "M -54 -56 Q -16 -42 16 -58 M -50 -96 Q -24 -104 4 -96", "none", GOLD, 3.6)
+    add_path(mut s, "M -46 -52 l -2 12 M -24 -47 l 0 13 M 0 -48 l 2 13 M 14 -56 l 4 11", "none", GOLD, 3.0)
+    s.push("</g>")
+}
+
+priv fn dotted_ring(mut s: str, cx: f64, cy: f64, r: f64, count: i64) {
+    let i: i64 = 0
+    while i < count {
+        s.push("<circle cx='0' cy='${-r}' r='1.8' transform='translate($cx $cy) rotate(${i.to_f64() * 360.0 / count.to_f64()})' fill='#e3b654' stroke='none' stroke-width='0'/>")
+        i = i + 1
+    }
+}
+
+priv fn emblems(mut s: str) {
+    dotted_ring(mut s, 200.0, 984.0, 47.0, 18)
+    dotted_ring(mut s, 800.0, 984.0, 47.0, 18)
+    s.push("<g transform='translate(200 1012) scale(0.62)'>")
+    vajra(mut s)
+    s.push("</g><g transform='translate(800 1012) scale(0.62)'>")
+    cup(mut s)
+    s.push("</g>")
+}
+
+// Attributes are local-coordinate drawings shared by the hands and emblems.
+priv fn trident(mut s: str) {
+    add_path(mut s, "M 0 56 L 0 -92", "none", INK, 9.0)
+    add_path(mut s, "M 0 56 L 0 -92", "none", GOLD, 5.0)
+    add_path(mut s, "M 0 -120 L 0 -74 M -21 -101 Q -34 -80 -21 -64 M 21 -101 Q 34 -80 21 -64", "none", INK, 11.0)
+    add_path(mut s, "M 0 -120 L 0 -74 M -21 -101 Q -34 -80 -21 -64 M 21 -101 Q 34 -80 21 -64", "none", GOLD, 6.0)
+    add_path(mut s, "M -11 60 L 0 43 L 11 60 Z", "#8c3227", INK, 2.5)
+    add_path(mut s, "M -14 -45 Q 0 -29 14 -45", "none", "#b5372b", 4.0)
+    add_circle(mut s, 0.0, -45.0, 4.5, "#f1cf7c", INK, 1.8)
+}
+
+priv fn vajra_prongs(mut s: str, flip: bool) {
+    let sy: f64 = if flip { -1.0 } else { 1.0 }
+    s.push("<g transform='scale(1 $sy)'>")
+    add_path(mut s, "M 0 30 L 0 68 M -13 34 Q -24 52 -9 68 M 13 34 Q 24 52 9 68", "none", INK, 9.0)
+    add_path(mut s, "M 0 30 L 0 68 M -13 34 Q -24 52 -9 68 M 13 34 Q 24 52 9 68", "none", GOLD, 5.0)
+    add_circle(mut s, 0.0, 72.0, 5.0, GOLD, INK, 2.0)
+    s.push("</g>")
+}
+
+priv fn vajra(mut s: str) {
+    vajra_prongs(mut s, false)
+    vajra_prongs(mut s, true)
+    s.push("<rect x='-6' y='-34' width='12' height='68' rx='4' fill='$GOLD' stroke='$INK' stroke-width='2.8'/>")
+    add_circle(mut s, 0.0, 0.0, 9.0, GOLD, INK, 2.6)
+    add_circle(mut s, 0.0, 0.0, 3.4, "#8c3227", "none", 0.0)
+}
+
+priv fn scimitar(mut s: str) {
+    add_path(mut s, "M -5 26 L -7 -12 Q 22 -46 6 -96 Q 34 -56 14 -8 L 8 26 Z", "#e8e1d4", INK, 3.2)
+    add_path(mut s, "M 3 -14 Q 20 -48 10 -82", "none", "#b7b0a4", 2.0)
+    add_path(mut s, "M -17 26 h 34", "none", INK, 8.0)
+    add_path(mut s, "M -17 26 h 34", "none", GOLD, 4.5)
+    add_path(mut s, "M 0 26 L 0 48", "none", INK, 9.0)
+    add_path(mut s, "M 0 26 L 0 48", "none", "#8c3227", 5.0)
+    add_circle(mut s, 0.0, 52.0, 6.0, GOLD, INK, 2.2)
+}
+
+priv fn cup(mut s: str) {
+    add_path(mut s, "M -28 -22 Q -25 8 0 12 Q 25 8 28 -22 Z", "#5b2430", INK, 3.4)
+    add_ellipse(mut s, 0.0, -22.0, 28.0, 9.0, "#21151a", INK, 3.0)
+    add_ellipse(mut s, 0.0, -22.0, 28.0, 9.0, "none", GOLD, 3.4)
+    add_path(mut s, "M -5 11 L -5 32 M 5 11 L 5 32", "none", INK, 7.0)
+    add_path(mut s, "M -5 11 L -5 32 M 5 11 L 5 32", "none", GOLD, 3.5)
+    add_path(mut s, "M -19 36 Q 0 45 19 36", "none", INK, 8.0)
+    add_path(mut s, "M -19 36 Q 0 45 19 36", "none", GOLD, 4.5)
+    add_path(mut s, "M -11 -2 Q -5 4 0 -2 Q 5 4 11 -2", "none", "#d8ad5d", 2.4)
+    add_circle(mut s, -8.0, -14.0, 2.7, "#d8ad5d", "none", 0.0)
+    add_circle(mut s, 8.0, -14.0, 2.7, "#d8ad5d", "none", 0.0)
+}
+
+priv fn arm(mut s: str, side: f64, ex: f64, ey: f64, hx: f64, hy: f64, sc: f64, kind: str) {
+    let p0x = 500.0 + side * 43.0
+    let p0y: f64 = 438.0
+    let p1x = 500.0 + side * ex
+    let p2x = 500.0 + side * hx
+    let d = "M $p0x $p0y Q $p1x $ey $p2x $hy"
+    add_path(mut s, d, "none", INK, 21.5)
+    add_path(mut s, d, "none", SKIN, 16.0)
+    add_path(mut s, d, "none", "#fff2da", 2.0)
+    let ax = qpt_x(p0x, p1x, p2x, 0.36)
+    let ay = qpt_y(p0y, ey, hy, 0.36)
+    let wax = qpt_x(p0x, p1x, p2x, 0.8)
+    let way = qpt_y(p0y, ey, hy, 0.8)
+    let wbx = qpt_x(p0x, p1x, p2x, 0.9)
+    let wby = qpt_y(p0y, ey, hy, 0.9)
+    add_circle(mut s, ax, ay, 9.2, GOLD, INK, 2.4)
+    add_circle(mut s, wax, way, 8.8, GOLD, INK, 2.2)
+    add_circle(mut s, wbx, wby, 8.8, GOLD, INK, 2.2)
+    add_circle(mut s, p2x, hy, 10.8, SKIN, INK, 3.0)
+    add_path(mut s, "M ${p2x - 4.0} $hy q 4 4 8 0", "none", INK, 1.4)
+    // Four arms for Day 7: trident and vajra on the left, scimitar and cup on the right.
+    s.push("<g transform='translate($p2x $hy) scale($sc)'>")
+    if kind == "trident" {
+        trident(mut s)
+    } else if kind == "vajra" {
+        vajra(mut s)
+    } else if kind == "scimitar" {
+        scimitar(mut s)
+    } else if kind == "cup" {
+        cup(mut s)
+    }
+    s.push("</g>")
+}
+
+priv fn arms(mut s: str) {
+    // Left side.
+    arm(mut s, -1.0, 108.0, 502.0, 136.0, 548.0, 0.774, "trident")
+    arm(mut s, -1.0, 72.0, 598.0, 72.0, 660.0, 0.74, "vajra")
+    // Right side.
+    arm(mut s, 1.0, 108.0, 502.0, 136.0, 548.0, 0.774, "scimitar")
+    arm(mut s, 1.0, 72.0, 598.0, 72.0, 660.0, 0.74, "cup")
+}
+
+priv fn sari(mut s: str) {
+    // Seated skirt.
+    add_path(mut s, "M 456 566 Q 500 584 544 566 C 566 655 586 770 602 862 Q 500 892 398 862 C 414 770 434 655 456 566 Z", SARI, INK, 3.8)
+    // Gold dot cloth, explicit rows that stay inside the skirt.
+    let row: i64 = 0
+    while row < 11 {
+        let y = 598.0 + row.to_f64() * 24.0
+        let half = 47.0 + (y - 566.0) * 0.19
+        let col: i64 = -4
+        while col <= 4 {
+            let dx = col.to_f64() * 20.0
+            let lim = if dx < 0.0 { -dx } else { dx }
+            if lim <= half - 8.0 {
+                add_circle(mut s, 500.0 + dx, y, 1.8, "#e3b654", "none", 0.0)
+            }
+            col = col + 1
+        }
+        row = row + 1
+    }
+    add_path(mut s, "M 479 592 C 462 674 438 788 424 864 M 492 596 C 486 698 478 808 476 878 M 508 596 C 514 698 522 808 524 878 M 521 592 C 538 674 562 788 576 864", "none", INK, 1.7)
+    // Hem.
+    add_path(mut s, "M 398 862 Q 500 892 602 862 L 600 878 Q 500 908 400 878 Z", SARI2, INK, 3.2)
+    let h: i64 = 0
+    while h < 13 {
+        let hx = 410.0 + h.to_f64() * 15.0
+        let peak: i64 = if h > 6 { h - 6 } else { 6 - h }
+        let hy = 866.0 + (10.0 - peak.to_f64()) * 1.1
+        add_path(mut s, "M $hx $hy l 5 7 l -5 7", "none", "#8a5a22", 1.2)
+        h = h + 1
+    }
+    add_path(mut s, "M 401 870 Q 500 900 599 870 M 400 878 Q 500 908 600 878", "none", GOLD, 3.2)
+    // Blouse.
+    add_path(mut s, "M 454 420 Q 500 401 546 420 L 540 484 Q 500 498 460 484 Z", BLOUSE, INK, 3.4)
+    let b: i64 = 0
+    while b < 12 {
+        let bx = 462.0 + (b % 6).to_f64() * 14.0
+        let by = 438.0 + (b / 6).to_f64() * 22.0
+        add_circle(mut s, bx, by, 1.5, "#d6a14d", "none", 0.0)
+        b = b + 1
+    }
+    add_path(mut s, "M 474 419 Q 500 468 526 419 L 514 406 Q 500 420 486 406 Z", SKIN, INK, 3.1)
+    // Midriff and waist fold.
+    add_path(mut s, "M 460 484 Q 500 496 540 484 L 538 558 L 462 558 Z", SKIN, INK, 3.3)
+    add_path(mut s, "M 494 534 Q 500 541 506 534", "none", INK, 1.8)
+    // Pallu over the left shoulder, on the viewer's right.
+    add_path(mut s, "M 548 416 C 528 462 497 520 452 566 L 474 582 C 521 533 552 478 570 430 Z", SARI, INK, 3.4)
+    let p: i64 = 0
+    while p < 8 {
+        let py = 452.0 + p.to_f64() * 16.0
+        add_circle(mut s, 545.0 - p.to_f64() * 11.4, py, 1.7, "#e3b654", "none", 0.0)
+        p = p + 1
+    }
+    add_path(mut s, "M 546 418 C 526 464 496 520 455 564", "none", GOLD, 2.8)
+    add_path(mut s, "M 570 431 C 552 478 521 533 476 580", "none", GOLD, 2.8)
+    add_path(mut s, "M 456 552 Q 500 568 544 552 L 546 570 Q 500 588 454 570 Z", GOLD, INK, 3.1)
+    add_circle(mut s, 477.0, 569.0, 4.7, "#a4382c", INK, 1.6)
+    add_circle(mut s, 500.0, 574.0, 5.6, "#1f5c58", INK, 1.6)
+    add_circle(mut s, 523.0, 569.0, 4.7, "#a4382c", INK, 1.6)
+    add_path(mut s, "M 464 580 q -3 8 0 14 q 3 -6 0 -14 M 500 586 q -4 9 0 17 q 4 -8 0 -17 M 536 580 q -3 8 0 14 q 3 -6 0 -14", "#c28f32", INK, 1.5)
+}
+
+priv fn neck_and_beads(mut s: str) {
+    add_path(mut s, "M 484 371 L 484 413 Q 500 428 516 413 L 516 371 Z", SKIN, INK, 3.1)
+    add_path(mut s, "M 487 396 Q 500 404 513 396 M 487 405 Q 500 413 513 405", "none", INK, 1.3)
+    add_path(mut s, "M 470 417 Q 500 437 530 417", "none", INK, 6.5)
+    add_path(mut s, "M 470 417 Q 500 437 530 417", "none", GOLD, 3.6)
+    add_path(mut s, "M 462 430 Q 500 464 538 430", "none", INK, 6.5)
+    add_path(mut s, "M 462 430 Q 500 464 538 430", "none", GOLD, 3.8)
+    let i: i64 = 0
+    while i < 5 {
+        let dx = (i - 2).to_f64() * 12.0
+        let xx = 500.0 + dx
+        let yy = 449.0 - (if dx < 0.0 { -dx } else { dx }) * 0.28
+        let fill = if i % 2 == 1 { "#a4382c" } else { "#1f5c58" }
+        let rr = if i == 2 { 5.5 } else { 4.2 }
+        add_circle(mut s, xx, yy, rr, fill, INK, 1.5)
+        i = i + 1
+    }
+    add_path(mut s, "M 477 453 Q 500 486 523 453", "none", INK, 6.0)
+    add_path(mut s, "M 477 453 Q 500 486 523 453", "none", GOLD, 3.4)
+    add_circle(mut s, 500.0, 491.0, 10.0, GOLD, INK, 2.6)
+    add_circle(mut s, 500.0, 491.0, 4.2, "#a4382c", "none", 0.0)
+    add_path(mut s, "M 500 502 l -6 9 l 6 12 l 6 -12 Z", GOLD, INK, 1.7)
+}
+
+priv fn garland(mut s: str) {
+    let side: i64 = -1
+    while side <= 1 {
+        let sgn = side.to_f64()
+        let x0 = 500.0 + sgn * 46.0
+        let x1 = 500.0 + sgn * 32.0
+        let xm = 500.0 + sgn * 76.0
+        add_path(mut s, "M $x0 446 Q $xm 560 $x1 690", "none", INK, 2.4)
+        let i: i64 = 0
+        while i <= 12 {
+            let t = i.to_f64() / 12.0
+            let x = qpt_x(x0, xm, x1, t)
+            let y = qpt_y(446.0, 560.0, 690.0, t)
+            let marigold = i % 3 != 0
+            let fill = if marigold { if i % 2 == 1 { "#e2a037" } else { "#d78b2e" } } else { "#f0e1c6" }
+            let rr = if marigold { 7.2 } else { 6.0 }
+            add_circle(mut s, x, y, rr, fill, INK, 1.9)
+            let hi = if marigold { "#f4d487" } else { "#b98f53" }
+            add_circle(mut s, x - 1.5, y - 1.5, 2.0, hi, "none", 0.0)
+            i = i + 1
+        }
+        side = side + 1
+    }
+}
+
+priv fn hair_and_crown(mut s: str) {
+    let hair = "#15121b"
+    // Fierce, wind-lifted locks.
+    add_path(mut s, "M 455 296 Q 408 276 402 230 Q 432 252 452 264", hair, INK, 4.0)
+    add_path(mut s, "M 448 326 Q 398 324 380 286 Q 418 300 446 302", "#1b1722", INK, 4.0)
+    add_path(mut s, "M 454 358 Q 410 378 392 352 Q 424 356 450 342", hair, INK, 4.0)
+    add_path(mut s, "M 465 382 Q 436 420 416 400 Q 438 390 458 368", "#1b1722", INK, 4.0)
+    add_path(mut s, "M 545 296 Q 592 276 598 230 Q 568 252 548 264", "#1b1722", INK, 4.0)
+    add_path(mut s, "M 552 326 Q 602 324 620 286 Q 582 300 554 302", hair, INK, 4.0)
+    add_path(mut s, "M 546 358 Q 590 378 608 352 Q 576 356 550 342", "#1b1722", INK, 4.0)
+    add_path(mut s, "M 535 382 Q 564 420 584 400 Q 562 390 542 368", hair, INK, 4.0)
+    add_path(mut s, "M 408 240 Q 396 214 420 220 M 592 240 Q 604 214 580 220", "none", hair, 7.0)
+    add_path(mut s, "M 442 334 C 428 282 450 245 500 243 C 550 245 572 282 558 334 C 569 376 553 402 538 399 L 462 399 C 447 402 431 376 442 334 Z", hair, INK, 3.8)
+    add_path(mut s, "M 446 286 Q 430 264 438 244 M 554 286 Q 570 264 562 244", "none", "#8e3b2d", 4.0)
+    // Crown.
+    add_path(mut s, "M 461 286 L 478 248 L 489 228 L 500 194 L 511 228 L 522 248 L 539 286 Z", GOLD, INK, 3.4)
+    add_path(mut s, "M 466 284 L 440 264 Q 428 240 442 224 Q 458 242 470 266 Z", GOLD, INK, 3.2)
+    add_path(mut s, "M 534 284 L 560 264 Q 572 240 558 224 Q 542 242 530 266 Z", GOLD, INK, 3.2)
+    add_path(mut s, "M 482 276 L 490 246 M 518 276 L 510 246 M 500 276 V 212", "none", INK, 1.5)
+    add_path(mut s, "M 489 254 Q 500 242 511 254 M 481 272 Q 500 258 519 272", "none", "#f2d792", 1.8)
+    add_circle(mut s, 500.0, 228.0, 5.8, SARI, INK, 2.0)
+    add_circle(mut s, 500.0, 194.0, 8.5, GOLD, INK, 2.8)
+    add_path(mut s, "M 500 185 Q 489 174 504 165 Q 512 176 500 185", GOLD, INK, 2.0)
+    s.push("<rect x='456' y='278' width='88' height='19' rx='8' fill='$GOLD' stroke='$INK' stroke-width='3.2'/>")
+    add_circle(mut s, 473.0, 287.5, 4.5, SARI, INK, 1.6)
+    add_circle(mut s, 500.0, 287.5, 5.8, HALO_FILL, INK, 1.7)
+    add_circle(mut s, 527.0, 287.5, 4.5, SARI, INK, 1.6)
+    add_path(mut s, "M 465 282 H 535", "none", "#fae4ad", 1.4)
+    add_circle(mut s, 441.0, 262.0, 5.0, "#c7953b", INK, 1.3)
+    add_circle(mut s, 442.0, 278.0, 4.0, "#c7953b", INK, 1.3)
+    add_circle(mut s, 559.0, 262.0, 5.0, "#c7953b", INK, 1.3)
+    add_circle(mut s, 558.0, 278.0, 4.0, "#c7953b", INK, 1.3)
+}
+
+priv fn face(mut s: str) {
+    // Ears and gold ear ornaments.
+    add_ellipse(mut s, 459.0, 334.0, 8.5, 15.0, SKIN, INK, 3.0)
+    add_ellipse(mut s, 541.0, 334.0, 8.5, 15.0, SKIN, INK, 3.0)
+    add_path(mut s, "M 452 346 Q 435 344 438 330 Q 445 334 452 334 Z", "#d59a3b", INK, 2.4)
+    add_path(mut s, "M 455 346 Q 446 364 454 372", "none", GOLD, 4.5)
+    add_circle(mut s, 454.0, 374.0, 5.2, "#f1d58e", INK, 1.5)
+    add_path(mut s, "M 548 346 Q 565 344 562 330 Q 555 334 548 334 Z", "#d59a3b", INK, 2.4)
+    add_path(mut s, "M 545 346 Q 554 364 546 372", "none", GOLD, 4.5)
+    add_circle(mut s, 546.0, 374.0, 5.2, "#f1d58e", INK, 1.5)
+    // Elongated oval face.
+    add_ellipse(mut s, 500.0, 334.0, 40.0, 50.0, SKIN, INK, 3.4)
+    add_path(mut s, "M 463 320 Q 471 287 500 286 Q 529 287 537 320 Q 526 299 500 297 Q 474 299 463 320 Z", "#17131b", "none", 0.0)
+    // Fierce brows.
+    add_path(mut s, "M 472 314 Q 484 305 494 314 M 506 314 Q 516 305 528 314", "none", INK, 3.4)
+    // Eyes with red-brown irises.
+    add_path(mut s, "M 473 330 Q 484 323 495 330 Q 484 336 473 330 Z", "#f4e7ce", INK, 2.4)
+    add_path(mut s, "M 505 330 Q 516 323 527 330 Q 516 336 505 330 Z", "#f4e7ce", INK, 2.4)
+    add_circle(mut s, 485.0, 330.0, 4.1, "#8b2d21", "none", 0.0)
+    add_circle(mut s, 515.0, 330.0, 4.1, "#8b2d21", "none", 0.0)
+    add_circle(mut s, 484.0, 329.0, 1.2, "#fff3da", "none", 0.0)
+    add_circle(mut s, 514.0, 329.0, 1.2, "#fff3da", "none", 0.0)
+    // Nose and nath.
+    add_path(mut s, "M 500 320 Q 496 341 493 350 Q 499 355 506 350", "none", INK, 2.3)
+    add_circle(mut s, 492.0, 351.0, 4.0, "none", GOLD, 2.2)
+    add_circle(mut s, 493.0, 353.0, 1.5, "#b4382b", "none", 0.0)
+    // Mouth and chin.
+    add_path(mut s, "M 487 362 Q 496 358 500 361 Q 505 358 514 362 Q 506 370 500 368 Q 494 370 487 362 Z", "#71383a", INK, 2.0)
+    add_path(mut s, "M 500 368 Q 500 373 496 375", "none", INK, 1.5)
+    // Third eye.
+    add_path(mut s, "M 492 306 Q 500 297 508 306 Q 500 312 492 306 Z", "#f2e4c8", INK, 2.2)
+    add_circle(mut s, 500.0, 305.5, 3.1, "#8b2d21", "none", 0.0)
+    add_path(mut s, "M 488 340 Q 495 345 500 341 Q 505 345 512 340", "none", "#d8c5bb", 1.2)
+}
+
+priv fn figure(mut s: str) {
+    arms(mut s)
+    sari(mut s)
+    neck_and_beads(mut s)
+    hair_and_crown(mut s)
+    face(mut s)
+    garland(mut s)
+}
+
+priv fn pillar(mut s: str, cx: f64) {
+    s.push("<rect x='${cx - 34.0}' y='316' width='68' height='20' rx='4' fill='$GOLD' stroke='$INK' stroke-width='3.5'/>")
+    add_path(mut s, "M ${cx - 28.0} 316 Q ${cx - 22.0} 302 ${cx - 8.0} 308 Q $cx 296 ${cx + 8.0} 308 Q ${cx + 22.0} 302 ${cx + 28.0} 316 Z", GOLD, INK, 3.0)
+    s.push("<rect x='${cx - 27.0}' y='336' width='54' height='20' rx='2' fill='#d2a04a' stroke='$INK' stroke-width='3'/>")
+    add_path(mut s, "M ${cx - 18.0} 343 h 36 M ${cx - 18.0} 350 h 36", "none", INK, 1.2)
+    s.push("<rect x='${cx - 18.0}' y='356' width='36' height='706' fill='url(#pillar)' stroke='$INK' stroke-width='3.5'/>")
+    add_path(mut s, "M ${cx - 9.0} 366 v 686 M $cx 366 v 686 M ${cx + 9.0} 366 v 686", "none", INK, 1.2)
+    s.push("<rect x='${cx - 21.0}' y='422' width='42' height='15' rx='3' fill='$GOLD' stroke='$INK' stroke-width='2.4'/>")
+    s.push("<rect x='${cx - 21.0}' y='1016' width='42' height='15' rx='3' fill='$GOLD' stroke='$INK' stroke-width='2.4'/>")
+    add_circle(mut s, cx, 429.5, 3.4, "#8f3227", INK, 1.0)
+    add_path(mut s, "M ${cx - 22.0} 362 Q ${cx - 34.0} 342 ${cx - 17.0} 342 M ${cx + 22.0} 362 Q ${cx + 34.0} 342 ${cx + 17.0} 342", "none", GOLD, 4.5)
+    s.push("<rect x='${cx - 27.0}' y='1062' width='54' height='15' rx='2' fill='#c89842' stroke='$INK' stroke-width='3'/>")
+    add_path(mut s, "M ${cx - 34.0} 1077 Q ${cx - 36.0} 1090 ${cx - 26.0} 1094 L ${cx + 26.0} 1094 Q ${cx + 36.0} 1090 ${cx + 34.0} 1077 Z", GOLD, INK, 3.2)
+    add_path(mut s, "M ${cx - 24.0} 1088 h 48", "none", INK, 1.3)
+}
+
+priv fn pillars(mut s: str) {
+    pillar(mut s, 100.0)
+    pillar(mut s, 900.0)
+}
+
+priv fn rosette(mut s: str, x: f64, y: f64) {
+    add_circle(mut s, x, y, 8.0, "#7c541f", INK, 2.0)
+    add_circle(mut s, x, y, 4.0, "#e3b654", INK, 1.1)
+    add_circle(mut s, x, y, 1.5, "#8f3227", "none", 0.0)
+}
+
+priv fn arch_ornaments(mut s: str) {
+    // Rosettes that sit over the cusped frame, mirrored down both sides.
+    let xs: [f64; 7] = [190.0, 252.0, 322.0, 388.0, 438.0, 472.0, 490.0]
+    let ys: [f64; 7] = [330.0, 232.0, 190.0, 166.0, 144.0, 124.0, 104.0]
+    let i: i64 = 0
+    while i < 7 {
+        rosette(mut s, xs[i.to_u64()], ys[i.to_u64()])
+        rosette(mut s, 1000.0 - xs[i.to_u64()], ys[i.to_u64()])
+        i = i + 1
+    }
+    corner_flower(mut s, 500.0, 79.0)
+}
+
+priv fn frame_front(mut s: str) {
+    s.push("<rect x='70' y='1112' width='860' height='116' fill='#17120f' stroke='$INK' stroke-width='3.5'/>")
+    s.push("<rect x='80' y='1122' width='840' height='96' fill='none' stroke='url(#gold)' stroke-width='1.8'/>")
+    s.push("<rect x='70' y='1228' width='860' height='18' fill='#17120f' stroke='$INK' stroke-width='2.5'/>")
+    let x: i64 = 84
+    while x < 918 {
+        add_path(mut s, "M $x 1237 l 8 -6 l 8 6 l -8 6 Z", "#c5953a", INK, 1.0)
+        x = x + 32
+    }
+    add_path(mut s, "M 490 1237 L 500 1230 L 510 1237 L 500 1244 Z", GOLD, INK, 1.6)
+    add_circle(mut s, 462.0, 1237.0, 3.0, "#c5953a", "none", 0.0)
+    add_circle(mut s, 538.0, 1237.0, 3.0, "#c5953a", "none", 0.0)
+    s.push("<rect x='60' y='60' width='880' height='1160' fill='none' stroke='$INK' stroke-width='2'/>")
+    // Plaque ornaments kept as geometry for the native raster; text follows only in browsers.
+    add_path(mut s, "M 96 1175 l 5 -6 l 5 6 l -5 6 Z", GOLD, INK, 1.2)
+    add_circle(mut s, 116.0, 1175.0, 2.5, GOLD, INK, 1.0)
+    add_path(mut s, "M 126 1175 h 42", "none", "#c5953a", 1.4)
+    add_path(mut s, "M 894 1175 l 5 -6 l 5 6 l -5 6 Z", GOLD, INK, 1.2)
+    add_circle(mut s, 884.0, 1175.0, 2.5, GOLD, INK, 1.0)
+    add_path(mut s, "M 832 1175 h 42", "none", "#c5953a", 1.4)
+}
+
+priv fn plaque_text(mut s: str) {
+    // Browsers draw the lettering. Blood's native SVG rasterizer ignores text,
+    // which is recorded in the spike report rather than faked with bitmaps.
+    s.push("<g font-family='Georgia, serif' text-anchor='middle'>
+      <text x='500' y='1148' fill='#d6ad58' font-size='20' letter-spacing='1'>ಕಾಳರಾತ್ರಿ</text>
+      <text x='500' y='1185' fill='#f2e4ca' font-weight='600' font-size='35' letter-spacing='2.4'>DAY 07 · KALARATRI</text>
+      <text x='500' y='1211' fill='#cdb995' font-style='italic' font-size='19'>Saptami · 17 October 2026 · The dark night</text>
+    </g>")
+}
+
+priv fn petals(mut s: str) {
+    // A small fixed drift of petals, drawn where the wind crosses the night.
+    let xs: [f64; 9] = [166.0, 238.0, 342.0, 668.0, 746.0, 812.0, 852.0, 304.0, 610.0]
+    let ys: [f64; 9] = [246.0, 472.0, 760.0, 258.0, 388.0, 660.0, 852.0, 840.0, 894.0]
+    let cols: [str; 4] = ["#c9953e", "#f0d491", "#e7b3a2", "#f4e6ca"]
+    let i: i64 = 0
+    while i < 9 {
+        let x = xs[i.to_u64()]
+        let y = ys[i.to_u64()]
+        let sc = 0.8 + (i % 3).to_f64() * 0.18
+        let col = cols[(i % 4).to_u64()]
+        s.push("<g transform='translate($x $y) rotate(${i * 23 - 60}) scale($sc)'>")
+        add_path(mut s, "M 0 0 Q 7 -9 2 -18 Q -7 -9 0 0 Z", col, INK, 1.5)
+        add_path(mut s, "M 0 -2 Q 1.5 -8 1.8 -14", "none", INK, 0.9)
+        s.push("</g>")
+        i = i + 1
+    }
+}
+
+priv fn leaf_svg_with(lettering: bool) -> str {
+    let s = "<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='1280' viewBox='0 0 1000 1280' role='img' aria-labelledby='day7Title day7Desc'>"
+    s.push("<title id='day7Title'>Day 7, Kalaratri: a code-drawn Mysore painting</title>")
+    s.push("<desc id='day7Desc'>Saptami. Kalaratri with a fierce third eye, four arms holding a trident, vajra, scimitar and cup, seated beneath a gold torana before an eclipse and a lotus pond, with her donkey vahana below. Drawn entirely in Blood source code.</desc>")
+    defs(mut s)
+    frame(mut s)
+    arch(mut s)
+    night(mut s)
+    torana(mut s)
+    halo(mut s)
+    floor_and_rug(mut s)
+    pedestal(mut s)
+    donkey(mut s)
+    emblems(mut s)
+    figure(mut s)
+    petals(mut s)
+    pillars(mut s)
+    arch_ornaments(mut s)
+    frame_front(mut s)
+    if lettering {
+        plaque_text(mut s)
+    }
+    s.push("</svg>")
+    s
+}
+
+// The browser shell rasterizes this art-only SVG, runs the Blood wasm ink
+// pass over its pixels, and draws the plaque lettering with webfonts itself.
+pub fn leaf_art_svg() -> str {
+    leaf_svg_with(false)
+}
+
+// Standalone SVG with plaque lettering for direct browser display.
+pub fn leaf_svg() -> str {
+    leaf_svg_with(true)
+}

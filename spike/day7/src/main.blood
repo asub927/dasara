@@ -1,0 +1,23 @@
+namespace day7
+
+// Day 7 feasibility spike: compose the Kalaratri leaf in Blood, write the SVG
+// source, rasterize it with Blood's own pkg/svg, and encode a PNG with pkg/image.
+pub fn main() fails { std.sys.IoError, svg.Error, image.Error } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let out = if args.len() > 0 { args[0] } else { "." }
+        let markup = leaf_svg()
+        let svg_path = "${out}/day7.svg"
+        std.sys.Fs.write(svg_path, std.bytes.of_str(markup))?
+        let art_path = "${out}/day7-art.svg"
+        std.sys.Fs.write(art_path, std.bytes.of_str(leaf_art_svg()))?
+        let surface = svg.render(std.bytes.of_str(markup), LEAF_WIDTH, LEAF_HEIGHT)?
+        let png = image.png_encode(image.Image {
+            w: surface.width.to_u32(),
+            h: surface.height.to_u32(),
+            pixels: move surface.pixels,
+        })?
+        let png_path = "${out}/day7.png"
+        std.sys.Fs.write(png_path, png)?
+    }
+}

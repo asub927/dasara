@@ -1,0 +1,117 @@
+namespace day7
+
+// The ink pass is the wasm-side contract: an opaque leaf frame for any phase,
+// a transparent animated mote overlay, and clean rejection of short buffers.
+
+test "the ink draft is sepia, the washed leaf is blue, and both are deterministic" {
+    let n: u64 = 48u64 * 48u64
+    let base: [u8; 9216] = [0u8; 9216]
+    let out: [u8; 9216] = [0u8; 9216]
+    let again: [u8; 9216] = [0u8; 9216]
+    let i: u64 = 0u64
+    while i < n {
+        base[i * 4u64] = 64u8
+        base[i * 4u64 + 1u64] = 78u8
+        base[i * 4u64 + 2u64] = 124u8
+        base[i * 4u64 + 3u64] = 255u8
+        i = i + 1u64
+    }
+    let mid: u64 = (24u64 * 48u64 + 24u64) * 4u64
+    assert reveal_leaf(base, mut out, 48u32, 48u32, 0.0) == 48u32 * 48u32
+    assert out[mid] > out[mid + 2u64]
+    assert out[mid + 3u64] == 255u8
+    let draft_r = out[mid]
+
+    assert reveal_leaf(base, mut out, 48u32, 48u32, 1.0) == 48u32 * 48u32
+    assert out[mid + 2u64] > out[mid]
+    assert out[mid] != draft_r
+    assert out[mid + 3u64] == 255u8
+
+    assert reveal_leaf(base, mut out, 48u32, 48u32, 0.48) == 48u32 * 48u32
+    assert reveal_leaf(base, mut again, 48u32, 48u32, 0.48) == 48u32 * 48u32
+    let j: u64 = 0u64
+    while j < n * 4u64 {
+        assert out[j] == again[j]
+        j = j + 1u64
+    }
+}
+
+test "the ink pass rejects empty, short, and out of range buffers" {
+    let base: [u8; 64] = [120u8; 64]
+    let out: [u8; 64] = [0u8; 64]
+    let tiny: [u8; 16] = [0u8; 16]
+    assert reveal_leaf(base, mut out, 0u32, 4u32, 0.5) == 0u32
+    assert reveal_leaf(base, mut out, 4u32, 4u32, 0.5) == 16u32
+    assert reveal_leaf(base, mut out, 5u32, 4u32, 0.5) == 0u32
+    assert reveal_leaf(tiny, mut out, 4u32, 4u32, 0.5) == 0u32
+    assert reveal_leaf(base, mut tiny, 4u32, 4u32, 0.5) == 0u32
+    assert reveal_leaf(base, mut out, 4u32, 0u32, 0.5) == 0u32
+}
+
+test "the mote overlay is transparent, populated, and moves with time" {
+    let a: [u8; 12800] = [0u8; 12800]
+    let b: [u8; 12800] = [0u8; 12800]
+    assert motes(mut a, 50u32, 64u32, 1.0) == 20u32
+    assert a[3u64] == 0u8
+    let lit: u32 = 0u32
+    let cool: u32 = 0u32
+    let i: u64 = 0u64
+    while i < 3200u64 {
+        if a[i * 4u64 + 3u64] > 0u8 {
+            lit = lit + 1u32
+            if a[i * 4u64] < a[i * 4u64 + 2u64] { cool = cool + 1u32 }
+        }
+        i = i + 1u64
+    }
+    assert lit > 0u32
+    assert cool == 0u32
+
+    assert motes(mut b, 50u32, 64u32, 2.4) == 20u32
+    let changed: u32 = 0u32
+    let j: u64 = 0u64
+    while j < 12800u64 {
+        if a[j] != b[j] { changed = changed + 1u32 }
+        j = j + 1u64
+    }
+    assert changed > 0u32
+}
+
+test "the mote overlay rejects empty and short buffers" {
+    let short: [u8; 16] = [0u8; 16]
+    assert motes(mut short, 0u32, 64u32, 0.0) == 0u32
+    assert motes(mut short, 50u32, 64u32, 0.0) == 0u32
+    assert motes(mut short, 2u32, 2u32, 0.0) == 20u32
+    assert short[3u64] == 0u8
+}
+
+test "the prepared field washes from sepia to blue and rejects short buffers" {
+    let base: [u8; 9216] = [0u8; 9216]
+    let out: [u8; 9216] = [0u8; 9216]
+    let field: [u8; 18432] = [0u8; 18432]
+    let tiny: [u8; 8] = [0u8; 8]
+    let i: u64 = 0u64
+    while i < 2304u64 {
+        base[i * 4u64] = 64u8
+        base[i * 4u64 + 1u64] = 78u8
+        base[i * 4u64 + 2u64] = 124u8
+        base[i * 4u64 + 3u64] = 255u8
+        i = i + 1u64
+    }
+    assert prepare_field(base, mut field, 48u32, 48u32) == 48u32 * 48u32
+    assert field[3u64] > 30u8
+    assert field[7u64] == 255u8
+    let mid: u64 = (24u64 * 48u64 + 24u64) * 4u64
+    assert wash_field(field, mut out, 48u32 * 48u32, 0.0) == 48u32 * 48u32
+    assert out[mid] > out[mid + 2u64]
+    assert out[mid + 3u64] == 255u8
+    assert wash_field(field, mut out, 48u32 * 48u32, 1.0) == 48u32 * 48u32
+    assert out[mid + 2u64] > out[mid]
+    assert out[mid + 3u64] == 255u8
+    assert wash_field(tiny, mut out, 48u32 * 48u32, 0.5) == 0u32
+    assert wash_field(field, mut tiny, 48u32 * 48u32, 0.5) == 0u32
+    assert prepare_field(base, mut tiny, 4u32, 4u32) == 0u32
+}
+
+test "the wasm export version matches the ink pass" {
+    assert ink_version() == 8u32
+}
