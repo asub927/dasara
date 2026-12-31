@@ -116,10 +116,10 @@ Observed on the host and browser above on 31 December 2026. Browser timings vary
 | Generated art SVG without text | 195,082 bytes (191 KiB) |
 | Wasm buffers allocated once | 30,720,000 bytes (29.3 MiB), plus the wasm stack |
 | Full resolution field prepare, 1000 by 1280 | 89 to 246 ms |
-| Full resolution final bake, 1000 by 1280, phase 1 | 16 to 43 ms |
-| Reveal frame, 500 by 640, average | 3.9 to 7.4 ms per frame |
+| Full resolution final bake, 1000 by 1280, phase 1 | 11 to 43 ms |
+| Reveal frame, 500 by 640, average | 3.2 to 7.4 ms per frame |
 | Reveal animation wall time | 1.9 s, 1900 ms eased cubic |
-| Motes frame, 1000 by 1280 overlay, average | 0.7 to 1.3 ms per frame |
+| Motes frame, 1000 by 1280 overlay, average | 0.5 to 1.3 ms per frame |
 | Page requests at runtime | Local HTML, CSS, JS, art SVG, wasm; Google Fonts CSS and four font files |
 | Supplied bitmap elements in the page | 0 `<img>` elements; 2 canvases |
 
@@ -196,7 +196,7 @@ Only Chromium was tested. Safari and Firefox were not exercised.
 
 ## Recommendation
 
-The wasm stage is feasible and small: a 17 KB module, a short prepare step, a 16 to 43 ms final bake, sub-10 ms reveal frames at half resolution, and sub-1.5 ms motes frames at full resolution. Keep the approved Canvas preview as the runtime baseline and land this spike through a review pull request on `spike/day7-blood` before deciding whether to expand Blood to the full ten-leaf project.
+The wasm stage is feasible and small: a 17 KB module, a short prepare step, an 11 to 43 ms final bake, sub-10 ms reveal frames at half resolution, and sub-1.5 ms motes frames at full resolution. Keep the approved Canvas preview as the runtime baseline and land this spike through a review pull request on `spike/day7-blood` before deciding whether to expand Blood to the full ten-leaf project.
 
 If the project proceeds past the spike, the sensible next step is to generalise the ink module so each leaf supplies its own Blood SVG and optional motes recipe, then port the remaining nine leaves one at a time and compare each against the frozen baseline. Merging or replacing the published preview is a separate decision.
 
