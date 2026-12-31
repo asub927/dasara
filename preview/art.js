@@ -1486,7 +1486,7 @@
     return s + '</g>';
   }
 
-  function render(day) {
+  function render(day, opts) {
     let s = `<title id="pattaTitle">Day ${day.n}, ${esc(day.name)}: a code-drawn Mysore painting</title>`;
     s += `<desc id="pattaDesc">${esc('Day ' + day.n + ' of ten, ' + day.name + ', ' + day.tithi + '. ' + day.vahana + ' vahana, ' + day.arms + ' arms, ' + day.hill + ' alankara at Chamundi Hill. ' + day.scene + ' setting. Drawn entirely in code as a Mysore painting with gold relief, a cusped arch and a pillared frame.')}</desc>`;
     s += defs(day);
@@ -1495,7 +1495,7 @@
     s += `<rect x="70" y="70" width="860" height="1042" fill="url(#grain)" pointer-events="none"/>`;
     s += drawArchOverlay(day);
     s += drawFrameFront(day);
-    s += drawPlaque(day);
+    if (!opts || !opts.noPlaque) s += drawPlaque(day);
     return s;
   }
 

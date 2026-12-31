@@ -1,443 +1,73 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Dasara Pattam · Mysuru Dasara in ten painted nights</title>
-  <meta name="description" content="A code-drawn preview of Mysuru Dasara as ten Mysore-painting leaves: nine Navadurga nights with their vahanas and emblems, and Vijayadashami with Chamundeshwari.">
-  <meta name="theme-color" content="#181512">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Kannada:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8d8ba">
+<title>The Dasara Pattam · Mysuru Dasara in ten painted nights</title>
+<meta name="description" content="A single-canvas study of Mysuru Dasara in ten code-painted Mysore painting leaves. Concept study only, not a Blood build. No Blood source exists yet.">
+<meta property="og:title" content="The Dasara Pattam · Mysuru Dasara in ten painted nights">
+<meta property="og:description" content="Ten code-painted leaves, one continuous canvas. Concept study only; no Blood source exists yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Kannada:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #e8d8ba;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    outline: none;
+    cursor: grab;
+  }
+  #stage:focus-visible { outline: none; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  noscript {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    background: #e8d8ba;
+    color: #241b17;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>
 </head>
 <body>
-<a class="skip-link" href="#pattam">Skip to the interactive pattam</a>
-<header class="site-head">
-  <a class="brand" href="#top" aria-label="The Dasara Pattam, back to top">
-    <svg class="brand-mark" viewBox="0 0 40 46" aria-hidden="true">
-      <path d="M 4 44 L 4 20 C 4 11 11 7 20 4 C 29 7 36 11 36 20 L 36 44 Z" fill="#7a2a20" stroke="#251d1a" stroke-width="2.4"/>
-      <path d="M 9 43 L 9 21 C 9 14 14 11 20 9 C 26 11 31 14 31 21 L 31 43 Z" fill="none" stroke="#c18d2f" stroke-width="2.2"/>
-      <circle cx="20" cy="25" r="6" fill="#f2d58e" stroke="#251d1a" stroke-width="1.6"/>
-      <path d="M 20 14 L 25 28 L 20 34 L 15 28 Z" fill="#e7b14f" stroke="#251d1a" stroke-width="1.5"/>
-    </svg>
-    <span class="brand-text"><span class="brand-name">DASARA</span><span class="brand-sub">Mysuru · ten painted nights</span></span>
-  </a>
-  <nav class="head-nav" aria-label="Sections">
-    <a href="#pattam">Pattam</a>
-    <a href="#ledger">Ledger</a>
-    <a href="#grammar">Grammar</a>
-    <a href="#research">Research</a>
-    <a href="#blood">Blood plan</a>
-  </nav>
-  <div class="head-controls">
-    <button class="ctl-btn" id="motionBtn" type="button">Motion on</button>
-    <button class="ctl-btn" id="soundBtn" type="button" aria-pressed="false">Sound off</button>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-copy">
-      <p class="eyebrow">Mysuru Dasara · preview 02</p>
-      <h1 id="heroTitle">Ten nights,<br><em>painted open.</em></h1>
-      <p class="hero-deck">Dasara is ten nights, not one parade. This second study paints all ten: the nine Navadurga forms with their colours, vahanas and emblems, and a tenth leaf for Vijayadashami, when Chamundeshwari rides out of the palace. Every panel is drawn in code in the grammar of Mysore painting: one fine line, flat pigment, and gold kept for the few places that carry relief.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#pattam">Enter the pattam</a>
-        <a class="btn btn-ghost" href="#ledger">Read the ten-day ledger</a>
-      </div>
-      <p class="concept-note"><span class="dot" aria-hidden="true"></span>Concept study only, not a Blood build. No Blood source exists yet.</p>
-    </div>
-    <aside class="hero-leaves" aria-labelledby="leavesTitle">
-      <div class="leaves-head">
-        <span id="leavesTitle">Ten leaves, one for each night</span>
-        <span class="leaves-count">01 to 10</span>
-      </div>
-      <div class="leaf-grid" id="leafGrid">
-        <p class="leaf-fallback">This interactive deck needs JavaScript. Ten painted leaves are available below in the pattam and ledger.</p>
-      </div>
-      <p class="leaves-foot">Every figure, flower, flame, elephant and arch on this page is generated in code. No photographs, no bitmap files. Choose a leaf to open it.</p>
-    </aside>
-  </section>
-
-  <section class="pattam-band" id="pattam" aria-labelledby="pattamTitle">
-    <div class="pattam-inner">
-      <header class="section-head">
-        <div>
-          <p class="kicker">The interactive pattam</p>
-          <h2 id="pattamTitle">Ten leaves for ten nights</h2>
-        </div>
-        <p>The pattam is a stack of ten painted folios. Turn a leaf to see one day as a Mysore painting: the goddess, her vahana, her emblems, the Chamundi Hill alankara and the Mysuru ritual of that date. The painting holds still where it matters. Only atmosphere moves.</p>
-      </header>
-
-      <div class="play-row">
-        <button class="play-btn" id="playBtn" type="button" aria-pressed="false">
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path class="ico-play" d="M 2 1 L 11 6 L 2 11 Z" fill="currentColor"/><g class="ico-pause"><rect x="2" y="1.5" width="3" height="9" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" fill="currentColor"/></g></svg>
-          <span id="playLabel">Play ten nights</span>
-        </button>
-        <div class="play-track" role="progressbar" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="playTrack"><div id="playProgress"></div></div>
-        <span class="play-note" id="playNote">7 seconds a leaf</span>
-      </div>
-
-      <div class="pattam-shell">
-        <div class="pattam-stage" id="pattamStage">
-          <div class="stage-bar">
-            <span id="stageCount">Leaf 01 / 10</span>
-            <span id="stageTithi">Prathama · 11 October 2026</span>
-            <span id="stageTone">Orange</span>
-          </div>
-          <div class="patta-mat" id="pattaMat">
-            <button class="stage-arrow prev" id="prevBtn" type="button" aria-label="Previous day">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 15 5 L 8 12 L 15 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <figure class="patta-frame" id="pattaFrame">
-              <svg id="patta" viewBox="0 0 1000 1280" role="img" aria-labelledby="pattaTitle pattaDesc"></svg>
-            </figure>
-            <button class="stage-arrow next" id="nextBtn" type="button" aria-label="Next day">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 9 5 L 16 12 L 9 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="stage-foot">
-            <div>
-              <p class="stage-hint">Drag or swipe the painting to turn the leaf</p>
-              <p class="motion-status" id="motionStatus">Motion is on: flames, petals and stars move; faces, hands and vahanas stay still.</p>
-            </div>
-            <div class="stage-keys"><kbd>Left</kbd><kbd>Right</kbd><span>turn leaves</span></div>
-          </div>
-        </div>
-        <aside class="day-panel" id="dayPanel" aria-label="Day details">
-          <noscript><p>The daily panel needs JavaScript. The ten-day ledger below lists every day in full.</p></noscript>
-        </aside>
-      </div>
-
-      <nav class="day-rail" id="dayRail" aria-label="Choose a day"></nav>
-      <p class="sr-only" id="dayAnnouncer" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <section class="paper-section ledger" id="ledger" aria-labelledby="ledgerTitle">
-    <div class="wrap">
-      <header class="section-head light">
-        <div>
-          <p class="kicker">The ten-day ledger</p>
-          <h2 id="ledgerTitle">Four ritual fields, side by side</h2>
-        </div>
-        <p>Mysuru Dasara does not keep one tidy list. The palace puja, the Navadurga sequence, the Chamundi Hill alankaras and the city calendar each name the day differently. This ledger keeps those fields separate, and keeps the 2026 dates visible where they disagree.</p>
-      </header>
-      <p class="ledger-swipe">Scroll or swipe the table sideways to compare every column.</p>
-      <div class="ledger-wrap">
-        <div class="ledger-scroll" tabindex="0" role="region" aria-label="Ten-day ledger, scroll sideways on small screens">
-          <table class="ledger-table" id="ledgerTable">
-            <thead>
-              <tr>
-                <th scope="col">Day and date</th>
-                <th scope="col">Navadurga form</th>
-                <th scope="col">Vahana and emblems</th>
-                <th scope="col">Chamundi Hill alankara</th>
-                <th scope="col">Mysuru ritual anchor</th>
-              </tr>
-            </thead>
-            <tbody id="ledgerBody"></tbody>
-          </table>
-        </div>
-        <div class="ledger-foot">
-          <span>Dates and colours are 2026 reference data, not current event information.</span>
-          <span>Choose any day in the first column to open its painted leaf.</span>
-        </div>
-      </div>
-      <p class="sources-note">Where the lists differ: the official 2026 palace calendar gives two Ashtami observances on 18 and 19 October, and places Siddhidhatri on 17 October alongside Kalaratri and Mahagauri on 20 October. The widely published Navadurga sequence used for this pattam runs Shailaputri to Siddhidatri across 11 to 20 October, so Day 9 holds both 19 and 20 October. The ledger reports the palace, hill and calendar labels as published rather than resolving them by assumption.</p>
-    </div>
-  </section>
-
-  <section class="paper-section grammar" id="grammar" aria-labelledby="grammarTitle">
-    <div class="wrap">
-      <header class="section-head light">
-        <div>
-          <p class="kicker">Painted, not photographed</p>
-          <h2 id="grammarTitle">The grammar of a Mysore leaf</h2>
-        </div>
-        <p>Native Mysore painting is an icon grammar, not a camera. Figures sit frontally inside a pillared pavilion or a cusped arch. Line is fine, colour is flat and mineral, and low-relief gold work is reserved for crowns, jewellery, weapons, seats and frames. The page you are reading uses that grammar, not the oil-painted realism of the palace murals.</p>
-      </header>
-
-      <div class="grammar-grid">
-        <figure class="grammar-figure">
-          <div class="plate-mat">
-            <svg id="motifPlate" viewBox="0 0 600 640" role="img" aria-label="Code-drawn study plate: a cusped arch with rosettes, a torana garland, a petal halo, a gold trident, a two-row lotus seat and three pattern fields for border, cloth and rug."></svg>
-          </div>
-          <figcaption>Study plate, drawn in code. A cusped prabhavali with rosettes along the curve and a flower at the apex; a leaf and marigold torana between two pillars; a petal halo; a gold trident; a two-row lotus seat; and the three quiet pattern fields. Nothing here is a supplied image or a traced file.</figcaption>
-        </figure>
-
-        <div class="grammar-rules">
-          <article class="rule-card">
-            <span class="rnum">01</span>
-            <h3>One fine line, flat colour</h3>
-            <p>Mysore painting is built on a fine dark outline laid over flat pigment in red, green, blue, yellow and white. Faces are calm and frontal, eyes are long and fish-shaped, and fingers, fabric folds and hair are drawn with a thin, even hand. Nothing is blurred to look photographic. <a href="https://handicrafts.nic.in/crafts/All_Crafts/Craft_Categories/Miscellaneous/Folk_Painting/Mysore_Painting/Mysore_Paintingwebpage.html" target="_blank" rel="noopener">Craft museum notes</a> and <a href="https://www.dsource.in/resource/mysore-painting/subjects-and-techniques" target="_blank" rel="noopener">DSource</a> describe the line, the burnishing and the traditional subjects.</p>
-          </article>
-          <article class="rule-card">
-            <span class="rnum">02</span>
-            <h3>Gold lives in low relief</h3>
-            <p>In Mysore work, gesso is raised in low relief only where gold foil will sit: crowns, necklaces, armlets, weapons, thrones, pillars and arabesque borders. It is never the glass, mirror or gemstone inlay of Tanjore painting. In this preview the gold is a drawn gradient, and it stays on the few places that would carry foil. <a href="https://en.wikipedia.org/wiki/Mysore_painting" target="_blank" rel="noopener">Mysore painting overview</a>; <a href="https://www.dsource.in/resource/mysore-painting/mysore-painting-process" target="_blank" rel="noopener">process notes</a>.</p>
-          </article>
-          <article class="rule-card">
-            <span class="rnum">03</span>
-            <h3>A pavilion holds the figure</h3>
-            <p>Every leaf is framed like a small shrine: a black and yellow border band, a madder outer frame, two gold pillars, a cusped arch decorated with rosettes, a torana swag and a lotus seat. The arch is not scenery around a portrait. It is the painted room the goddess occupies. <a href="https://imp-art.org/articles/mysore-painting/" target="_blank" rel="noopener">Iconography notes</a>; <a href="https://www.metmuseum.org/art/collection/search/909611" target="_blank" rel="noopener">Met collection example</a>.</p>
-          </article>
-          <article class="rule-card">
-            <span class="rnum">04</span>
-            <h3>Only atmosphere moves</h3>
-            <p>Halos, flames, petals, stars, flags, torches and processional tassels can move. Faces, eyes, hands, attributes and vahana poses do not, so the icon stays legible. Motion follows the visitor's system setting, can be paused with one control, and pauses when the stage leaves the screen or the tab is hidden.</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="contrast-grid">
-        <article class="contrast-card">
-          <span class="tag">Drawn from</span>
-          <h3>Mysore painting</h3>
-          <p>Paper or cloth, burnished flat pigment, a fine line, a cusped pavilion, selective gold in low relief, and a compulsory border usually in black and yellow. The traditional repertoire includes deities, temple scenes, processions and portraits. The idiom is devotional and iconic, and it is the grammar used for all ten leaves here. <a href="https://karnatakatourism.org/en/experiences/mysore-painting/" target="_blank" rel="noopener">Karnataka Tourism</a>; <a href="https://www.origin-gi.com/wp-content/uploads/2017/01/24-mysore-traditional-paintings.pdf" target="_blank" rel="noopener">GI dossier</a>.</p>
-        </article>
-        <article class="contrast-card no">
-          <span class="tag">Not imitated</span>
-          <h3>Kalyana Mantapa oil murals</h3>
-          <p>The Mysore Palace's Kalyana Mantapa holds 26 large oil-on-canvas panels painted between 1934 and 1945 by artists including Keshavaiah, S. N. Swamy, Y. Nagaraju, S. Shankararaju, S. R. Iyengar and Y. Subramanya Raju. They depict the Dasara history and procession in photographic, realistic perspective. They document the festival, but their visual language is not the one this pattam uses. <a href="https://www.thehindu.com/news/national/karnataka/mysuru-dasara-a-peep-into-documentation-of-a-living-heritage/article68736119.ece" target="_blank" rel="noopener">The Hindu on the murals</a>; <a href="https://www.deccanherald.com/content/593951/murals-depict-history-faith.html" target="_blank" rel="noopener">Deccan Herald</a>.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="paper-section research" id="research" aria-labelledby="researchTitle">
-    <div class="wrap">
-      <header class="section-head light">
-        <div>
-          <p class="kicker">What the research changed</p>
-          <h2 id="researchTitle">One festival, several ritual keys</h2>
-        </div>
-        <p>The first study treated Dasara as one citywide story and Day 10 as its climax. Reading the 2026 calendar against the hill temple's alankaras and the Navadurga sequence showed that the ten days carry distinct deities, symbols and observances. The preview now paints all ten and keeps the differing lists in view.</p>
-      </header>
-
-      <div class="findings-grid">
-        <article class="finding">
-          <span class="fnum">01 <span>Unit of the festival</span></span>
-          <h3>The day is the unit</h3>
-          <p>Nine nights each carry a Navadurga name, a colour cue, a vahana and a set of emblems. The familiar list runs Shailaputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata, Katyayani, Kalaratri, Mahagauri and Siddhidatri. Day 10 is not a tenth Navadurga. It is Vijayadashami, when Mysuru's Chamundeshwari goes out into the city. <a href="https://en.wikipedia.org/wiki/Navadurga" target="_blank" rel="noopener">Navadurga</a>; <a href="https://mysoredasara.gov.in/navaratri" target="_blank" rel="noopener">official Navaratri page</a>.</p>
-        </article>
-        <article class="finding">
-          <span class="fnum">02 <span>Two rows, not one</span></span>
-          <h3>Palace and hill keep different lists</h3>
-          <p>The palace puja follows the day-wise Durga sequence and layers special observances on it. On Chamundi Hill the alankaras follow a Matrika set: Brahmi, Maheshwari, Kaumari, Vaishnavi, Varahi, Indrani and Saraswathi, then Durga, Gajalakshmi, Ashwarohana and Mahishamardhini in 2025 reporting. The 2026 hill notice also promises special Kalaratri worship on Saptami. <a href="https://starofmysore.com/dasara-is-here/" target="_blank" rel="noopener">Star of Mysore, 10 Oct 2026</a>; <a href="https://starofmysore.com/rituals-at-chamundi-hill-temple-from-4-30-am/" target="_blank" rel="noopener">hill ritual order, 2025</a>; <a href="https://www.cityhilights.com/news/chamundi-hill-all-set-to-host-dasara-inauguration-today" target="_blank" rel="noopener">City Hilights, 2025</a>.</p>
-        </article>
-        <article class="finding">
-          <span class="fnum">03 <span>Calendar seam</span></span>
-          <h3>Ten nights, eleven dates</h3>
-          <p>The official Sharannavaratri festival runs from 11 to 21 October 2026, eleven civil dates for ten nights. The extra date comes at Ashtami: the palace calendar gives Ashtami and Durgashtami on 18 October and Durga puja as Ashtami again on 19 October. Drik Panchang's Mysore page labels 18 October Saptami, a reminder that whole-day labels depend on which source is read. <a href="https://mysoredasara.gov.in/navaratri" target="_blank" rel="noopener">official calendar</a>; <a href="https://www.drikpanchang.com/dasara/mysore/mysore-dasara-calendar.html" target="_blank" rel="noopener">Drik Panchang, Mysore 2026</a>.</p>
-        </article>
-        <article class="finding">
-          <span class="fnum">04 <span>Day 9 holds two dates</span></span>
-          <h3>Siddhidatri at the seam</h3>
-          <p>The widely published Navadurga sequence closes with Siddhidatri on 19 October. The official 2026 palace table names Siddhidhatri on 17 October alongside Kalaratri and Mahishasura samhara, and Mahagauri on 20 October. Rather than force one list to look like the other, leaf 9 covers 19 and 20 October: Durga puja, then Mahanavami with Ayudha puja and the elephant and horse puja. <a href="https://udayavani.com/karnataka/mysuru-dasara-begins-today-11-day-celebrations-to-follow-866837" target="_blank" rel="noopener">Udayavani, 2026</a>; <a href="https://mysoredasara.gov.in/navaratri" target="_blank" rel="noopener">official calendar</a>.</p>
-        </article>
-        <article class="finding">
-          <span class="fnum">05 <span>Native idiom</span></span>
-          <h3>Painted, not photographed</h3>
-          <p>Mysore painting is flat, fine-lined and iconic, with selective low-relief gold and a black and yellow border. The Kalyana Mantapa murals in the palace are oil on canvas, painted from photographs in the 1930s and 1940s. The preview borrows the first idiom and deliberately avoids the second, so no deity is rendered as a realistic studio figure. <a href="https://handicrafts.nic.in/crafts/All_Crafts/Craft_Categories/Miscellaneous/Folk_Painting/Mysore_Painting/Mysore_Paintingwebpage.html" target="_blank" rel="noopener">Mysore painting craft page</a>; <a href="https://www.thehindu.com/news/national/karnataka/mysuru-dasara-a-peep-into-documentation-of-a-living-heritage/article68736119.ece" target="_blank" rel="noopener">The Hindu on the Kalyana Mantapa panels</a>.</p>
-        </article>
-        <article class="finding">
-          <span class="fnum">06 <span>Day 10</span></span>
-          <h3>The city takes the goddess</h3>
-          <p>On Vijayadashami the eight-armed Utsava Murti of Chamundeshwari rides in the golden howdah on the lead elephant in the Jamboo Savari, roughly five kilometres from the palace to Bannimantap. The teak howdah carries about 80 kg of gold sheets and took the ritual place of a living king in the 1970s. Torchlight and illumination close the night. The hill's final alankara in 2025 was Mahishamardhini. <a href="https://mysorepalace.karnataka.gov.in/golden_howdah.html" target="_blank" rel="noopener">Palace Board howdah page</a>; <a href="https://www.thehindu.com/news/national/karnataka/an-innovation-that-became-a-tradition/article70118188.ece" target="_blank" rel="noopener">The Hindu on the tradition</a>; <a href="https://mysoredasara.gov.in/procession" target="_blank" rel="noopener">official procession page</a>; <a href="https://starofmysore.com/rituals-at-chamundi-hill-temple-from-4-30-am/" target="_blank" rel="noopener">hill order, 2025</a>.</p>
-        </article>
-      </div>
-
-      <p class="order-note"><strong>How this pattam orders the ten days.</strong> Leaves 1 to 9 follow the sequence usually published for Navaratri, Shailaputri through Siddhidatri, placed across 11 to 20 October. Siddhidatri holds 19 and 20 October because the official calendar gives two Ashtami observances. The official 2026 palace table names Siddhidhatri on 17 October alongside Kalaratri and Mahagauri on 20 October, so the pattam marks the difference instead of hiding it. Leaf 10 is 21 October, Vijayadashami, with Chamundeshwari. This ordering is an editorial frame for the painted series, not a ruling on which list is correct. Sources for the frame: <a href="https://mysoredasara.gov.in/navaratri" target="_blank" rel="noopener">official Navaratri calendar</a>, <a href="https://udayavani.com/karnataka/mysuru-dasara-begins-today-11-day-celebrations-to-follow-866837" target="_blank" rel="noopener">Udayavani's 2026 guide</a> and <a href="https://www.artofliving.org/in-en/navratri/colors-of-navratri" target="_blank" rel="noopener">colour cues for the nine nights</a>.</p>
-
-      <div class="confidence">
-        <div class="conf-box">
-          <h3>Read with confidence</h3>
-          <ul>
-            <li>Sharannavaratri 2026 runs from 11 to 21 October, eleven civil dates for ten nights.</li>
-            <li>The nine Navadurga forms are Shailaputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata, Katyayani, Kalaratri, Mahagauri and Siddhidatri.</li>
-            <li>Day 10 is Vijayadashami, not a tenth Navadurga; the city's festival is Chamundeshwari's procession.</li>
-            <li>Chamundi Hill keeps its own alankara list, separate from the palace puja row.</li>
-            <li>Mysore painting uses a fine line, flat pigment, selective low-relief gold and a black and yellow border.</li>
-          </ul>
-        </div>
-        <div class="conf-box hold">
-          <h3>Hold as variation</h3>
-          <ul>
-            <li>Which form the palace invokes on a given civil date in 2026; the official table and the popular sequence differ on Saptami and Ashtami.</li>
-            <li>The exact hill alankara grid for 2026. The temple's full order is reported in 2022 and 2025, while the 2026 notice lists the main forms and a special Kalaratri day.</li>
-            <li>The naming of minor Matrika forms across years, including Karunamayi and Chamala in older reports.</li>
-            <li>Observance colour cues. They are prompts followed by devotees, not ritual law encoded in the state calendar.</li>
-            <li>Day 10 additions such as the drone show and extended illumination; these change year to year and are not part of the painted leaf.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blood" id="blood" aria-labelledby="bloodTitle">
-    <div class="wrap">
-      <header class="section-head">
-        <div>
-          <p class="kicker">From concept to build</p>
-          <h2 id="bloodTitle">A concept first. A Blood build second.</h2>
-        </div>
-        <p>Nothing on this page is a Blood program yet. This is the visual agreement step. Approve the ten-leaf language first, then spend engineering time on the smallest Blood slice that proves it. The reference is Izlune Town's split between native Blood rendering and a JavaScript shell, applied to one painted leaf before any full rewrite.</p>
-      </header>
-
-      <div class="blood-grid">
-        <article class="blood-step">
-          <span class="step-num">01</span>
-          <h3>This preview</h3>
-          <p>One HTML page, one stylesheet and three scripts. A single drawing engine generates all ten paintings as inline SVG from a shared ten-day data file. There are no bitmaps, no traced artwork and no Blood source in the repository.</p>
-          <ul>
-            <li>Ten code-drawn leaves, 1000 by 1280 each.</li>
-            <li>Day panel, ten-leaf rail, swipe and arrow controls, autoplay with pause.</li>
-            <li>Optional WebAudio drone and bells, off by default.</li>
-            <li>Motion toggle, reduced-motion support, offscreen and hidden-tab pause.</li>
-          </ul>
-        </article>
-        <article class="blood-step">
-          <span class="step-num">02</span>
-          <h3>If this concept is approved</h3>
-          <p>A short technical spike, not a product build. Reproduce one leaf in native Blood and one ink pass through WebAssembly on Canvas 2D, then measure what the pipeline actually costs.</p>
-          <ul>
-            <li>Pin the Blood compiler version and record the toolchain, including wasm-ld.</li>
-            <li>Reproduce one static leaf as native Blood SVG or page output.</li>
-            <li>Reproduce one textured ink pass as a wasm tile bake.</li>
-            <li>Keep the JavaScript shell, Canvas fallback and WebAudio as the outer product.</li>
-            <li>Compare load size, bake time and visual parity against this preview.</li>
-          </ul>
-        </article>
-        <article class="blood-step">
-          <span class="step-num">03</span>
-          <h3>The first real slice</h3>
-          <p>Choose Day 7, Kalaratri, or Day 10, Vijayadashami. Day 7 proves a dark palette, a third eye, a fierce face and glow discipline. Day 10 proves the processional frieze, elephant, howdah, torches and the full city frame.</p>
-          <ul>
-            <li>One leaf end to end with its panel, audio cue and fallback.</li>
-            <li>Same leaf in this preview beside the Blood build for parity review.</li>
-            <li>Only after that comparison, generalise the pipeline to ten.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="blood-rec">
-        <span class="mark" aria-hidden="true">*</span>
-        <div>
-          <h3>Recommended next move</h3>
-          <p>Treat the ten-leaf pattam as the product frame. After sign-off, run a 3 to 5 day Blood vertical slice on one leaf before committing to a full rewrite. Use Blood where it earns its place, for native page composition and the baked ink look, while the JavaScript shell, Canvas fallback and WebAudio stay in place. Izlune Town is the pattern reference, not a template to copy blind.</p>
-          <div class="ref-links">
-            <a href="https://github.com/kevintngo/izlune-town" target="_blank" rel="noopener">Izlune Town repository</a>
-            <a href="https://kevintngo.github.io/izlune-town/" target="_blank" rel="noopener">Izlune Town live</a>
-            <a href="https://blood-lang.org" target="_blank" rel="noopener">Blood language</a>
-            <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Blood repository</a>
-            <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.28" target="_blank" rel="noopener">Blood v0.0.28</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="paper-section sources" id="sources" aria-labelledby="sourcesTitle">
-    <div class="wrap">
-      <header class="section-head light">
-        <div>
-          <p class="kicker">Sources and working notes</p>
-          <h2 id="sourcesTitle">Read the evidence yourself</h2>
-        </div>
-        <p>Official pages are used for the 2026 calendar and procession order. Newspaper reports are used where they are the public record of the hill temple's alankaras. Painting process pages and reference builds are listed separately so their roles do not blur.</p>
-      </header>
-
-      <div class="sources-grid">
-        <div class="source-group">
-          <h3>Mysuru Dasara 2026 and the city</h3>
-          <ul>
-            <li><a href="https://mysoredasara.gov.in/navaratri" target="_blank" rel="noopener">Sharannavaratri and palace calendar <span class="src-host">mysoredasara.gov.in</span></a></li>
-            <li><a href="https://mysoredasara.gov.in/procession" target="_blank" rel="noopener">Jamboo Savari procession <span class="src-host">mysoredasara.gov.in</span></a></li>
-            <li><a href="https://mysoredasara.gov.in/schedule" target="_blank" rel="noopener">Festival schedule <span class="src-host">mysoredasara.gov.in</span></a></li>
-            <li><a href="https://mysorepalace.karnataka.gov.in/golden_howdah.html" target="_blank" rel="noopener">The golden howdah <span class="src-host">mysorepalace.karnataka.gov.in</span></a></li>
-            <li><a href="https://starofmysore.com/sharannavaratri-celebrations-assembling-of-golden-throne-at-mysore-palace-on-oct-5/" target="_blank" rel="noopener">Sharannavaratri and the golden throne <span class="src-host">starofmysore.com</span></a></li>
-            <li><a href="https://starofmysore.com/dasara-is-here/" target="_blank" rel="noopener">Dasara is here, 10 October 2026 <span class="src-host">starofmysore.com</span></a></li>
-            <li><a href="https://udayavani.com/karnataka/mysuru-dasara-begins-today-11-day-celebrations-to-follow-866837" target="_blank" rel="noopener">Mysuru Dasara begins today: 11-day celebrations <span class="src-host">udayavani.com</span></a></li>
-            <li><a href="https://www.drikpanchang.com/dasara/mysore/mysore-dasara-calendar.html" target="_blank" rel="noopener">Mysore Dasara calendar 2026 <span class="src-host">drikpanchang.com</span></a></li>
-            <li><a href="https://starofmysore.com/rituals-at-chamundi-hill-temple-from-4-30-am/" target="_blank" rel="noopener">Rituals at Chamundi Hill temple, 21 September 2025 <span class="src-host">starofmysore.com</span></a></li>
-            <li><a href="https://starofmysore.com/dasara-alankara-at-hill-temple/" target="_blank" rel="noopener">Dasara alankara at the hill temple, 2022 <span class="src-host">starofmysore.com</span></a></li>
-            <li><a href="https://www.cityhilights.com/news/chamundi-hill-all-set-to-host-dasara-inauguration-today" target="_blank" rel="noopener">Chamundi Hill Dasara inauguration, 22 September 2025 <span class="src-host">cityhilights.com</span></a></li>
-            <li><a href="https://utsav.gov.in/public/view-event/mysuru-dasara-2" target="_blank" rel="noopener">Mysuru Dasara on Utsav <span class="src-host">utsav.gov.in</span></a></li>
-            <li><a href="https://www.deccanherald.com/amp/story/india/karnataka/mysuru/the-lasting-romance-of-mysuru-dasara-3736549" target="_blank" rel="noopener">The lasting romance of Mysuru Dasara <span class="src-host">deccanherald.com</span></a></li>
-          </ul>
-        </div>
-
-        <div class="source-group">
-          <h3>Iconography, history and the palace murals</h3>
-          <ul>
-            <li><a href="https://www.britannica.com/topic/Durga" target="_blank" rel="noopener">Durga <span class="src-host">britannica.com</span></a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Navadurga" target="_blank" rel="noopener">Navadurga <span class="src-host">en.wikipedia.org</span></a></li>
-            <li><a href="https://www.artofliving.org/in-en/navratri/colors-of-navratri" target="_blank" rel="noopener">Colours of Navratri <span class="src-host">artofliving.org</span></a></li>
-            <li><a href="https://archive.org/stream/in.ernet.dli.2015.181403/2015.181403.The-Dasara-In-Mysore_djvu.txt" target="_blank" rel="noopener">The Dasara in Mysore, Rao, 1936 <span class="src-host">archive.org</span></a></li>
-            <li><a href="https://repository.arizona.edu/bitstream/handle/10150/631038/History_Heritage_and_Myth.pdf?sequence=1" target="_blank" rel="noopener">History, heritage and myth, Simmons <span class="src-host">repository.arizona.edu</span></a></li>
-            <li><a href="https://www.thehindu.com/news/national/karnataka/an-innovation-that-became-a-tradition/article70118188.ece" target="_blank" rel="noopener">An innovation that became a tradition <span class="src-host">thehindu.com</span></a></li>
-            <li><a href="https://www.thehindu.com/news/national/karnataka/mysuru-dasara-a-peep-into-documentation-of-a-living-heritage/article68736119.ece" target="_blank" rel="noopener">Mysuru Dasara: documentation of a living heritage <span class="src-host">thehindu.com</span></a></li>
-            <li><a href="https://www.deccanherald.com/content/593951/murals-depict-history-faith.html" target="_blank" rel="noopener">Murals depict history, faith <span class="src-host">deccanherald.com</span></a></li>
-            <li><a href="https://old.karnatakatourism.org/tour-item/mysuru-palace/" target="_blank" rel="noopener">Mysuru Palace panels, Karnataka Tourism <span class="src-host">old.karnatakatourism.org</span></a></li>
-            <li><a href="https://chitrolekha.com/ns/v5n1/v5n106.pdf" target="_blank" rel="noopener">Mysore paintings and Dasara murals, Chitrolekha <span class="src-host">chitrolekha.com</span></a></li>
-          </ul>
-        </div>
-
-        <div class="source-group">
-          <h3>Mysore painting and process</h3>
-          <ul>
-            <li><a href="https://handicrafts.nic.in/crafts/All_Crafts/Craft_Categories/Miscellaneous/Folk_Painting/Mysore_Painting/Mysore_Paintingwebpage.html" target="_blank" rel="noopener">Mysore painting craft page <span class="src-host">handicrafts.nic.in</span></a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Mysore_painting" target="_blank" rel="noopener">Mysore painting overview <span class="src-host">en.wikipedia.org</span></a></li>
-            <li><a href="https://imp-art.org/articles/mysore-painting/" target="_blank" rel="noopener">Mysore painting iconography <span class="src-host">imp-art.org</span></a></li>
-            <li><a href="https://karnatakatourism.org/en/experiences/mysore-painting/" target="_blank" rel="noopener">Mysore painting experience <span class="src-host">karnatakatourism.org</span></a></li>
-            <li><a href="https://www.origin-gi.com/wp-content/uploads/2017/01/24-mysore-traditional-paintings.pdf" target="_blank" rel="noopener">Mysore traditional paintings, GI dossier <span class="src-host">origin-gi.com</span></a></li>
-            <li><a href="https://www.dsource.in/resource/mysore-painting/mysore-painting-process" target="_blank" rel="noopener">Mysore painting process <span class="src-host">dsource.in</span></a></li>
-            <li><a href="https://www.dsource.in/resource/mysore-painting/subjects-and-techniques" target="_blank" rel="noopener">Subjects and techniques <span class="src-host">dsource.in</span></a></li>
-            <li><a href="https://www.metmuseum.org/art/collection/search/909611" target="_blank" rel="noopener">Mysore painting in the Met collection <span class="src-host">metmuseum.org</span></a></li>
-          </ul>
-        </div>
-
-        <div class="source-group">
-          <h3>Reference builds</h3>
-          <ul>
-            <li><a href="https://github.com/kevintngo/izlune-town" target="_blank" rel="noopener">Izlune Town repository <span class="src-host">github.com/kevintngo/izlune-town</span></a></li>
-            <li><a href="https://kevintngo.github.io/izlune-town/" target="_blank" rel="noopener">Izlune Town live build <span class="src-host">kevintngo.github.io</span></a></li>
-            <li><a href="https://blood-lang.org" target="_blank" rel="noopener">Blood language site <span class="src-host">blood-lang.org</span></a></li>
-            <li><a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Blood repository <span class="src-host">github.com/anomalyco/blood</span></a></li>
-            <li><a href="https://github.com/anomalyco/blood/releases/tag/v0.0.28" target="_blank" rel="noopener">Blood v0.0.28 release <span class="src-host">github.com</span></a></li>
-          </ul>
-          <h3 class="notes-head">Repository research notes</h3>
-          <ul class="file-list" aria-label="Research files in the repository">
-            <li>research/raw/dasara-ten-days.md</li>
-            <li>research/raw/mysore-art-grammar.md</li>
-            <li>research/raw/mysore-ten-day-rituals.md</li>
-            <li>research/raw/ten-day-experience.md</li>
-            <li>research/raw/dasara-history.md</li>
-            <li>research/raw/dasara-visuals.md</li>
-            <li>research/raw/experience-concept.md</li>
-            <li>research/raw/izlune-teardown.md</li>
-            <li>research/raw/technical-art.md</li>
-            <li>research/raw/blood-platform.md</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="sources-note">Dates shown are the 2026 observance calendar as published on 31 December 2026 and are reference data. Festival timings can be revised by the palace or district administration. This preview does not reproduce any photograph, mural or painting; the figures, ornaments, animals, architecture and patterns are original code drawings made for the study.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="site-foot">
-  <div class="foot-inner">
-    <span>The Dasara Pattam · preview 02 · a concept study for a future Blood build</span>
-    <span>Ten nights, ten leaves, drawn in code. <a href="#top">Back to top</a></span>
-  </div>
-</footer>
-
+<canvas id="stage" tabindex="0" role="application" aria-label="The Dasara Pattam. Ten code-painted Mysore painting leaves for the ten days of Mysuru Dasara, laid out in one interactive canvas. Use arrow keys to move between leaves, Enter to open the chosen leaf, Escape or Home to fit all ten, Space to play or pause the tour, M for motion, S for sound, N for notes, and Tab to reach the buttons and source links." aria-describedby="srHelp">Your browser needs canvas support to show the ten painted leaves.</canvas>
+<div id="sr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<p id="srHelp" class="sr-only">Concept study only, not a Blood build. No Blood source exists yet. Ten leaves: Shailaputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata, Katyayani, Kalaratri, Mahagauri, Siddhidatri, and Chamundeshwari on Vijayadashami. The canvas has a draggable and zoomable world, buttons along the top, a ten-leaf minimap along the bottom, and a notes sheet with sources. Sound is off until you choose it.</p>
+<noscript>This single-canvas study needs JavaScript and canvas support. Ten code-painted leaves for the ten days of Mysuru Dasara live on the canvas. Concept study only; no Blood source exists yet.</noscript>
 <script src="chapters.js"></script>
 <script src="art.js"></script>
-<script src="app.js"></script>
+<script src="stage.js"></script>
 </body>
 </html>

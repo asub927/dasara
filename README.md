@@ -2,25 +2,25 @@
 
 Research and a ten-leaf interactive concept for Mysuru Dasara, proposed as a Blood project in the spirit of [Izlune Town](https://github.com/kevintngo/izlune-town).
 
-**Status: research and interaction concept only. No Blood source has been written.** Preview 02 replaces the earlier single-panorama study with ten discrete paintings, one for each ritual day, drawn from the grammar of native Mysore painting.
+**Status: research and interaction concept only. No Blood source has been written.** The preview is a single-canvas study of ten discrete paintings, one for each ritual day, drawn from the grammar of native Mysore painting.
 
 ## What is here
 
-- `preview/`: the interactive concept. One HTML page, one stylesheet and three scripts: `chapters.js` for the ten-day data, `art.js` for the SVG drawing engine and `app.js` for navigation, playback, motion and sound. Every mark is drawn at runtime. There is no image file, traced artwork, bitmap texture or Blood source.
+- `preview/`: the single-canvas concept. One HTML page and three scripts: `chapters.js` for the ten-day data, `art.js` for the code-drawn SVG paintings and `stage.js` for the canvas world, camera, tour, notes, sound and accessibility. Every mark is generated at runtime. There is no image file, traced artwork, bitmap texture or Blood source.
 - `research/raw/dasara-ten-days.md`: the three 2026 ritual lists side by side, the calendar conflicts, and the iconography for each of the ten days.
 - `research/raw/mysore-ten-day-rituals.md`: what is distinct about each day, separating tithi, named observance, local ritual and modern 2026 programming.
 - `research/raw/mysore-art-grammar.md`: the native Mysore painting idiom translated into drawable rules, plus the boundary against Tanjore and the palace's oil murals.
 - `research/raw/ten-day-experience.md`: the concept study that recommended ten painted panels over the six-window panorama.
 - `research/raw/dasara-history.md`: what the historical record supports and where popular claims overreach.
-- `research/raw/dasara-visuals.md`: the earlier fourteen-picture visual ledger. It remains background; preview 02 does not use the panorama built from it.
+- `research/raw/dasara-visuals.md`: the earlier fourteen-picture visual ledger. It remains background and does not drive the canvas layout.
 - `research/raw/izlune-teardown.md`: how Izlune Town actually works, including its Blood, WebAssembly, Canvas 2D and audio pieces.
 - `research/raw/blood-platform.md`: Blood's maturity, targets and practical setup risks.
 - `research/raw/technical-art.md`: earlier composition and procedural art direction.
 - `research/raw/experience-concept.md`: the first concept exploration. Its "Nine Wicks" idea was not selected.
 
-## Preview 02: ten leaves, one pattam
+## The ten leaves
 
-The festival is presented as a devotional pattam of ten painted folios. The first nine follow the widely published Navadurga sequence: Shailaputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata, Katyayani, Kalaratri, Mahagauri and Siddhidatri. Each is a vertical 1000 × 1280 icon panel in a cusped prabhavali with pillars, torana, halo, lotus seat or vahana, and emblems carried in code. Day 10 is not a tenth Navadurga. It is Vijayadashami, when the eight-armed Utsava Murti of Chamundeshwari rides out from the palace. Its leaf changes to a horizontal processional frieze with flag bearers, torch bearers, the lion, Mahishasura, a lead elephant carrying the golden howdah, and lamps.
+The festival is presented as a devotional pattam of ten painted leaves on one continuous canvas. The first nine follow the widely published Navadurga sequence: Shailaputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata, Katyayani, Kalaratri, Mahagauri and Siddhidatri. Each leaf carries a vertical 1000 × 1280 icon panel in a cusped prabhavali with pillars, torana, halo, lotus seat or vahana, and emblems drawn in code. Day 10 is not a tenth Navadurga. It is Vijayadashami, when the eight-armed Utsava Murti of Chamundeshwari rides out from the palace. Its leaf shows a horizontal processional frieze with flag bearers, torch bearers, the lion, Mahishasura, a lead elephant carrying the golden howdah, and lamps.
 
 The pattam treats the 2026 calendar as reference data, not as a single tidy list:
 
@@ -33,16 +33,19 @@ The pattam treats the 2026 calendar as reference data, not as a single tidy list
 
 Each leaf is built from the documented traits of Mysore painting: a fine dark line, flat mineral or vegetable colour, a calm frontal figure, a pillared pavilion or cusped arch, a black and yellow border, and low-relief gold confined to crowns, jewellery, weapons, pillars, seats and frames. Faces, hands and cloth stay flat pigment. The palace's Kalyana Mantapa murals are oil on canvas, painted from photographs in the 1930s and 1940s, and are deliberately not imitated.
 
-Only atmosphere moves: petals, flames, stars, flags, torchlight, faint halos and processional sway. Faces, eyes, hands, weapons and vahanas stay still. Motion follows the visitor's system setting, can be switched off with one control, and pauses when the stage leaves the screen or the tab is hidden.
+Only atmosphere moves: petals, flames, stars, flags, torchlight, faint halos and processional sway, with a garland swinging over the hanging leaves. Faces, eyes, hands, weapons and vahanas stay still. Motion follows the visitor's system setting, can be switched off with one control, and pauses when the tab is hidden.
 
-## What the preview contains
+## One canvas, after Izlune Town
 
-- A hero with ten selectable leaf cards, one for each day, and a permanent note that this is a concept study, not a Blood build.
-- The painted stage: a stacked pattam, previous and next controls, pointer or touch swipe, and a seven-second-per-leaf tour with pause, progress, completion state and restart from Day 10.
-- A day panel with the deity's Kannada name, meaning, lede, Chamundi Hill alankara, palace and city anchor, vahana, emblems, arms, form, date, citations and fine print.
-- A ten-leaf rail, the ten-day ledger with a sideways-scroll cue on narrow screens, and a code-drawn study plate explaining the grammar of one leaf.
-- Research notes on the ritual keys and calendar seams, a Blood build proposal, a full source list and links to the working papers in this repository.
-- Keyboard support with ArrowLeft and ArrowRight, focus retention in the panel, a skip link, reduced-motion handling, visible focus styles and opt-in WebAudio drone and bells. Sound is off until clicked and creates no audio context before that click.
+Opening and playing [Izlune Town](https://kevintngo.github.io/izlune-town/) showed a different architecture from scrolling sections. A single fullscreen canvas holds the world, the camera moves over it with drag, wheel, pinch, keyboard and inertia, nearby artwork is prepared on demand, and reduced-motion visitors get a still scene. The Dasara study follows that shape rather than a page of stacked HTML panels:
+
+- **One world, one canvas.** Ten leaves hang beneath a marigold and mango-leaf garland. Overview fits all ten on one pattam; desktop uses five columns and two rows, narrow portrait screens use three columns and four rows with Day 10 centred. Drag or swipe to pan, scroll or pinch to zoom, and use arrow keys, the bottom minimap or the previous and next controls to move between leaves.
+- **Focus is a museum label.** Choosing a leaf flies the camera into it and opens a label panel with the Kannada name, meaning, lede, date, colour cue, vahana, arms and weapons, hill alankara, palace row, notes and linked sources. At desktop sizes the panel sits on the right; on portrait screens it becomes a bottom sheet. Short landscape windows use a compact label with the title, lede and sources.
+- **Tour and deep links.** The seven-second-per-leaf tour pauses on interaction, advances through all ten leaves, announces progress and completion, and wraps to Leaf 1 when restarted from Day 10. Links such as `#day-7` open a leaf directly.
+- **Notes and sources.** A canvas-drawn notes sheet explains the calendar seams, ritual pattern, colour cues, native grammar, the Izlune and Blood plan, and carries eleven clickable sources.
+- **Code-painted, not bitmap.** Each painting is generated as SVG by `art.js` and rasterised through a Blob URL at load. Thumbnails are 750 × 960, and the focused leaf is prepared lazily at 1600 × 2048. A pre-rendered card, cached backdrop and cached static world layer keep the camera and ambient garland smooth.
+- **Keyboard and screen readers.** The canvas is focusable and has an application label, instructions, and a polite live region that announces every leaf, tour step and panel change. Tab reaches the canvas controls and source links, Enter or Space activates them, ArrowLeft and ArrowRight step leaves, Escape returns to overview, Space toggles the tour, M toggles motion, S toggles sound and N opens notes.
+- **Sound is opt-in.** A soft WebAudio tanpura drone and a bell on leaf changes start only after Sound is chosen and create no audio context before that.
 
 ## Research findings that shaped the design
 
@@ -79,11 +82,11 @@ python3 -m http.server 8123 --bind 127.0.0.1
 
 Then open `http://127.0.0.1:8123/preview/`.
 
-The preview was checked across fifteen viewport widths from 360 to 1440 pixels with no horizontal overflow, across all ten leaves and every control, and with touch input at 390 × 844. The automated pass covered 49 interaction checks and 11 mobile touch checks, with zero console errors. It makes no network requests beyond the Google Fonts stylesheet; all artwork and sound are generated locally.
+The canvas was checked in headless Chromium across desktop, portrait, small and short landscape viewports from 320 to 1440 pixels wide, all ten leaves and source links, with zero console errors. It makes no network requests beyond the Google Fonts stylesheet and stylesheet fonts; all artwork and sound are generated locally.
 
 ## Decision requested
 
-Approve the ten-leaf direction, request changes, or stop. If approved, the next step is the short Blood feasibility spike on one leaf, not a promise of a finished Blood port. No Blood source exists until this concept is approved.
+Approve the single-canvas direction, request changes, or stop. If approved, the next step is the short Blood feasibility spike on one leaf, not a promise of a finished Blood port. No Blood source exists until this concept is approved.
 
 ## License
 
