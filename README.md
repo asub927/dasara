@@ -1,12 +1,14 @@
 # The Dasara Pattam
 
-Research and a ten-leaf interactive concept for Mysuru Dasara, proposed as a Blood project in the spirit of [Izlune Town](https://github.com/kevintngo/izlune-town).
+Research, a ten-leaf interactive concept, a live single-canvas build, and a Day 7 Blood feasibility spike for Mysuru Dasara, made in the spirit of [Izlune Town](https://github.com/kevintngo/izlune-town).
 
-**Status: research and interaction concept only. No Blood source has been written.** The preview is a single-canvas study of ten discrete paintings, one for each ritual day, drawn from the grammar of native Mysore painting.
+**Status: the concept baseline is frozen, the live ten-leaf canvas is implemented, and the Day 7 Blood spike is merged.** The preview in `preview/` remains the approved baseline (`concept-baseline-v1`). The live build in `live/` adds a Blood WebAssembly ink wash, focused leaf reveal and drifting motes to the same single canvas. The Blood spike in `spike/day7/` ports the Day 7 leaf to native Blood and supplies that wasm module. The other nine leaves and the browser shell remain JavaScript; this is not yet a native Blood rewrite of all ten leaves.
 
 ## What is here
 
-- `preview/`: the single-canvas concept. One HTML page and three scripts: `chapters.js` for the ten-day data, `art.js` for the code-drawn SVG paintings and `stage.js` for the canvas world, camera, tour, notes, sound and accessibility. Every mark is generated at runtime. There is no image file, traced artwork, bitmap texture or Blood source.
+- `preview/`: the frozen single-canvas concept baseline. One HTML page and three scripts: `chapters.js` for the ten-day data, `art.js` for the code-drawn SVG paintings and `stage.js` for the canvas world, camera, tour, notes, sound and accessibility. Every mark is generated at runtime. There is no image file, traced artwork or bitmap texture. The baseline is kept unchanged and published from its own artifact.
+- `live/`: the live single-canvas build, served as static files. It reuses the ten code-painted leaf definitions and chapters from `preview/`, embeds the Day 7 spike wasm as base64 in `ink-wasm.js` so the page never fetches a binary, and adds the overview ink sweep, focused reveal, motes, reduced-motion handling and a static fallback when WebAssembly is unavailable. See `live/README.md` for scope, provenance, measurements and limits.
+- `spike/day7/`: the merged Day 7 Blood feasibility spike. `src/art.blood` rebuilds the Kalaratri leaf natively, `src/ink.blood` holds the pure Blood pixel work, `src/web.blood` exposes the wasm surface, and `src/*_tests.blood` hold 11 checks. `web/` is the spike's own browser harness and `README.md` is the full report. Generated files under `out/` are ignored.
 - `research/raw/dasara-ten-days.md`: the three 2026 ritual lists side by side, the calendar conflicts, and the iconography for each of the ten days.
 - `research/raw/mysore-ten-day-rituals.md`: what is distinct about each day, separating tithi, named observance, local ritual and modern 2026 programming.
 - `research/raw/mysore-art-grammar.md`: the native Mysore painting idiom translated into drawable rules, plus the boundary against Tanjore and the palace's oil murals.
@@ -60,19 +62,21 @@ Opening and playing [Izlune Town](https://kevintngo.github.io/izlune-town/) show
 
 [Izlune Town](https://github.com/kevintngo/izlune-town) is a rendered little town with ray-lit, baked scenes, a WebAssembly module for re-inking 512 px tiles on Canvas 2D, a 12 Hz animation cadence, and a generated film and soundtrack. Its full bake took roughly fifteen minutes on an 18-core Mac and produced a payload of about 75 MiB, according to the teardown in this repo.
 
-Blood is early pre-alpha. The public repository appeared in December 2026, the latest release is [v0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28), and the project makes no backward-compatibility promise before 1.0. The installed local compiler was 0.0.25, and a browser WebAssembly build needs a working `wasm-ld` from LLVM's `lld` package.
+Blood is early pre-alpha. The public repository appeared in December 2026, the latest release is [v0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28), and the project makes no backward-compatibility promise before 1.0. The spike pins compiler 0.0.28. A browser WebAssembly build also needs a working `wasm-ld` from Homebrew LLVM and LLD; the local setup and versions are recorded in `spike/day7/README.md`.
 
-The proposed route is a time-boxed 3 to 5 day spike on one leaf, not a full rewrite:
+The spike took a time-boxed route on one leaf rather than rewriting all ten:
 
 1. Pin the Blood compiler and record the toolchain, including `wasm-ld`.
-2. Reproduce one static leaf as native Blood SVG or page output, with the same palette, line and gold as this preview.
-3. Reproduce one textured ink pass as a WebAssembly tile bake on Canvas 2D and record bake time, payload and visual parity.
-4. Choose Day 7, Kalaratri, for a dark palette and third-eye discipline, or Day 10, Vijayadashami, for the full processional frieze.
-5. Keep the JavaScript shell, Canvas fallback and WebAudio as the outer product, then generalise to ten leaves only if the slice earns its place.
+2. Rebuild one static leaf, Day 7 Kalaratri, as native Blood SVG output with the same palette, line and gold as the preview.
+3. Move one textured ink pass into Blood compiled to WebAssembly on Canvas 2D and record build time, payload, browser frame cost and visual parity.
+4. Keep the JavaScript shell, the ten code-painted leaf definitions, the Canvas fallback and WebAudio as the outer product.
+5. Reuse the wasm in the live ten-leaf canvas for the shared ink wash and drifting motes. Porting the other nine leaf drawings to native Blood remains a separate decision.
+
+The spike is complete and merged. Its wasm module is 17,051 bytes (16.7 KiB) and returns version 8. The live canvas embeds that module as base64 JavaScript so the hosted static page does not need to fetch a binary. It calls `ink_prepare` and `ink_wash` for the leaf ink passes and `ink_motes` for 8 fireflies and 12 petals. The Day 7 leaf art is the only one ported to native Blood; the live canvas continues to paint all ten leaves with the JavaScript SVG source from `preview/art.js` and rasterises them at runtime.
 
 Pin every Blood version. Treat browser performance, accessibility and payload size as release gates.
 
-## Run the preview
+## Run the preview and live canvas
 
 From the repository root:
 
@@ -80,13 +84,17 @@ From the repository root:
 python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8123/preview/`.
+Then open `http://127.0.0.1:8123/preview/` for the frozen concept baseline, or `http://127.0.0.1:8123/live/` for the live ten-leaf canvas with Blood wasm ink.
 
-The canvas was checked in headless Chromium across desktop, portrait, small and short landscape viewports from 320 to 1440 pixels wide, all ten leaves and source links, with zero console errors. It makes no network requests beyond the Google Fonts stylesheet and stylesheet fonts; all artwork and sound are generated locally.
+The live build already ships `live/ink-wasm.js`, so no rebuild is needed to view it. To regenerate that file from the Blood source, run `./live/build_ink.sh`; it invokes `spike/day7/build.sh`, writes the wasm to the ignored `spike/day7/out/` folder and embeds the module as base64 in `live/ink-wasm.js`.
 
-## Decision requested
+The preview was checked in headless Chromium across desktop, portrait, small and short landscape viewports from 320 to 1440 pixels wide, all ten leaves and source links, with zero console errors. It makes no network requests beyond the Google Fonts stylesheet and stylesheet fonts; all artwork and sound are generated locally.
 
-Approve the single-canvas direction, request changes, or stop. If approved, the next step is the short Blood feasibility spike on one leaf, not a promise of a finished Blood port. No Blood source exists until this concept is approved.
+The live canvas was checked on 31 December 2026 in local headless Chromium: 31 desktop checks, 18 touch checks, 15 viewport checks across 320 by 568 up to 1600 by 900, and 23 edge checks covering reduced motion, live reduced-motion changes, WebAssembly failure fallback and resizing. All passed. At 1600 by 900 the overview ink sweep took about 5.3 seconds with a 16.7 ms average animation frame and one 33.4 ms frame in the latest timing run. Opening a leaf runs a 1.9 second reveal; its per-frame ink work averaged about 3.5 ms, while preparing the full leaf takes roughly 0.2 to 0.4 seconds and can interrupt a few frames. Full details and honest limits are in `live/README.md`.
+
+## Current status and next step
+
+The frozen baseline is the concept reference. The live canvas is ready for review as a static site, with the Day 7 wasm reused across all ten leaves for ink and motes. If the direction continues, the next piece of work is either porting the remaining leaf artwork into native Blood one leaf at a time or treating the wasm ink layer as the Blood contribution while keeping the JavaScript leaf source. No full native Blood rewrite of all ten leaves has been claimed or built.
 
 ## License
 
