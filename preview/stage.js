@@ -1468,9 +1468,9 @@
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(mx + (dir > 0 ? 3.5 : -3.5), my - 6);
-        ctx.lineTo(mx + (dir > 0 ? -2.5 : 2.5), my);
-        ctx.lineTo(mx + (dir > 0 ? 3.5 : -3.5), my + 6);
+        ctx.moveTo(mx + (dir > 0 ? -3.5 : 3.5), my - 6);
+        ctx.lineTo(mx + (dir > 0 ? 2.5 : -2.5), my);
+        ctx.lineTo(mx + (dir > 0 ? -3.5 : 3.5), my + 6);
         ctx.stroke();
         ctx.restore();
         addHit({ key: key, x: x - 2, y: arrowY - 2, w: arrowW + 4, h: arrowH + 4, tab: true, label: label, run: () => { stepLeaf(dir); } });
