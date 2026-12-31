@@ -77,7 +77,7 @@ BLOOD_WASM_LD=/opt/homebrew/opt/lld/bin/wasm-ld \
 "$BLOOD" build . --target wasm32-unknown-unknown --emit cdylib -o out/day7-ink.wasm
 ```
 
-`--emit cdylib` adds `--export-memory`. The module exports `blood_alloc`, `blood_free`, `__wasm_call_ctors`, the three `ink_*` functions, and memory. The package entry remains `day7.main`; targeting the package directory includes the exported functions in `src/web.blood`. Passing `day7.web` directly fails with `not found: definition day7.web` because it is not the package entry.
+`--emit cdylib` adds `--export-memory`. The module exports `blood_alloc`, `blood_free`, `__wasm_call_ctors`, the five `ink_*` functions, and memory. The package entry remains `day7.main`; targeting the package directory includes the exported functions in `src/web.blood`. Passing `day7.web` directly fails with `not found: definition day7.web` because it is not the package entry.
 
 | Export | JS call shape | Work |
 | --- | --- | --- |
