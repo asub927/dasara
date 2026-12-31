@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A City Drawn Open | Mysore Dasara concept for Blood</title>
+  <meta name="description" content="Research and an interactive code-drawn concept for a Mysore Dasara picture-world, designed as a Blood project inspired by Izlune Town.">
+  <meta name="theme-color" content="#0d1525">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="#top">DASARA <span>concept study</span></a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#picture">The picture</a>
+      <a href="#windows">Six windows</a>
+      <a href="#research">Research</a>
+      <a href="#pictures">Pictures</a>
+      <a href="#build">Blood build</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle synthesized ambient sound">Sound off</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">Mysore Dasara &middot; preview 01 &middot; research and interaction concept</p>
+          <h1 id="heroTitle">A city drawn <em>open.</em></h1>
+        </div>
+        <div class="hero-side">
+          <p>One living panorama, drawn in code from dawn on Chamundi Hill to the palace in lights. A proposed Blood project in the spirit of Izlune Town.</p>
+          <p class="hero-note"><span>Research first</span><span>Concept only, not a Blood build</span></p>
+        </div>
+      </div>
+
+      <figure class="stage-shell" id="picture">
+        <div class="stage" id="stage" tabindex="0" role="application" aria-label="Panoramic concept picture of Mysore Dasara. Drag to pan, scroll or pinch to zoom, and use the labelled hotspots to open each picture.">
+          <svg id="world" viewBox="0 0 6000 1500" preserveAspectRatio="xMidYMid slice" aria-labelledby="worldTitle worldDesc">
+            <title id="worldTitle">A City Drawn Open</title>
+            <desc id="worldDesc">A continuous code-drawn panorama moving from Chamundi Hill at dawn, through the open rooms of Amba Vilas Palace, the golden howdah and Jamboo Savari procession, to the torchlight parade at Bannimantap and the palace illuminated at night beside a pond.</desc>
+          </svg>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div class="stage-label"><i aria-hidden="true"></i> Drawn in code &middot; no image files</div>
+          <div class="hotspot-layer" id="hotspotLayer"></div>
+
+          <div class="tour-progress" id="tourProgress" aria-hidden="true">
+            <span id="tourCount">I / VI</span>
+            <span class="bar"><b id="tourBar"></b></span>
+          </div>
+
+          <div class="stage-caption" id="stageCaption" aria-live="polite"></div>
+
+          <div class="controls" role="group" aria-label="Picture controls">
+            <button type="button" id="playBtn" class="play-btn" aria-label="Play the guided picture reel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+              <span>Play <span class="optional">the </span><span class="play-label-long">reel</span></span>
+            </button>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="zoom-group" role="group" aria-label="Zoom">
+              <button type="button" id="zoomOut" aria-label="Zoom out">-</button>
+              <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+              <button type="button" id="zoomReset" aria-label="Reset view">Reset</button>
+            </span>
+          </div>
+
+          <p class="hint" id="stageHint">Drag to pan &middot; tap a gold marker to open its picture</p>
+
+          <div class="minimap" aria-hidden="true">
+            <div class="minimap-track">
+              <div class="minimap-window" id="minimapWindow"></div>
+              <div class="minimap-dots">
+                <i style="left:8.7%"></i><i style="left:27.7%"></i><i style="left:33.7%"></i>
+                <i style="left:46.8%"></i><i style="left:72.8%"></i><i style="left:89.5%"></i>
+              </div>
+            </div>
+            <small>dawn to blue hour</small>
+          </div>
+        </div>
+
+        <div class="stop-ribbon" role="tablist" aria-label="Six windows in the panorama">
+          <button class="stop" type="button" data-index="0" role="tab"><span class="roman">I</span><strong>Hill</strong><small>before sunrise</small></button>
+          <button class="stop is-active" type="button" data-index="1" role="tab"><span class="roman">II</span><strong>Palace</strong><small>the rooms open</small></button>
+          <button class="stop" type="button" data-index="2" role="tab"><span class="roman">III</span><strong>Howdah</strong><small>the gold waits</small></button>
+          <button class="stop" type="button" data-index="3" role="tab"><span class="roman">IV</span><strong>Procession</strong><small>a river with drums</small></button>
+          <button class="stop" type="button" data-index="4" role="tab"><span class="roman">V</span><strong>Torchlight</strong><small>the ground catches fire</small></button>
+          <button class="stop" type="button" data-index="5" role="tab"><span class="roman">VI</span><strong>Lights</strong><small>the city answers</small></button>
+        </div>
+        <figcaption class="preview-disclaimer">Art and interaction concept, not a Blood build. Every mark in this panorama is generated at runtime in the browser with SVG and JavaScript. It tests composition, motion, palette, and navigation before any Blood source is written.</figcaption>
+      </figure>
+    </section>
+
+    <section class="journey wrap" id="windows" aria-labelledby="windowsTitle">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 id="windowsTitle">Six windows, <em>one living scroll</em></h2>
+        <p>The city stays continuous while the light changes. Each stop below is a close reading of one region, with the sourced fact that anchors it. Open a card to zoom the panorama and read the full note.</p>
+      </div>
+      <div class="chapter-grid">
+        <article class="chapter-card">
+          <span class="tag">I &middot; before sunrise</span>
+          <h3>The hill watches first</h3>
+          <p>A seven-tier gopuram, a winding stair, a stone Nandi, and mist that lifts while the city is still dark. The hill&rsquo;s sacred history begins long before the Wadiyar festival.</p>
+          <p class="fact"><strong>Anchor:</strong> a twelfth-century Hoysala inscription records pilgrimage to Shiva as Sri Mahabala on the hill, not a Hoysala-era Dasara. See the <a href="https://repository.arizona.edu/bitstream/handle/10150/631038/History_Heritage_and_Myth.pdf?sequence=1" target="_blank" rel="noopener">Simmons study</a>.</p>
+          <button class="open-link" type="button" data-open="0">Open picture I &rarr;</button>
+        </article>
+        <article class="chapter-card">
+          <span class="tag">II &middot; clear morning</span>
+          <h3>The palace opens its rooms</h3>
+          <p>The durbar hall, garland room, and howdah workshop sit side by side behind the arcaded front, with the forecourt already awake.</p>
+          <p class="fact"><strong>Anchor:</strong> the present Amba Vilas was built between 1897 and 1912, a late princely stage for a much older festival. <a href="https://mysorepalace.karnataka.gov.in/Kan_Palace.pdf" target="_blank" rel="noopener">Palace history</a>.</p>
+          <button class="open-link" type="button" data-open="1">Open picture II &rarr;</button>
+        </article>
+        <article class="chapter-card">
+          <span class="tag">III &middot; late afternoon</span>
+          <h3>The golden howdah waits</h3>
+          <p>An ear turns, a tassel swings, and the mahout&rsquo;s hand rests near the tusks. The elephant stays quiet so the gold can carry the colour.</p>
+          <p class="fact"><strong>Anchor:</strong> about 80 kg of gold sheets cover a wooden howdah; roughly 750 kg is its total weight. <a href="https://mysorepalace.karnataka.gov.in/golden_howdah.html" target="_blank" rel="noopener">Palace Board</a>.</p>
+          <button class="open-link" type="button" data-open="2">Open picture III &rarr;</button>
+        </article>
+        <article class="chapter-card">
+          <span class="tag">IV &middot; afternoon to dusk</span>
+          <h3>A river with drums</h3>
+          <p>Tall standards, caparisoned elephants, horses, horns, barrel drums, and dancers turn a five-kilometre road into one long moving room.</p>
+          <p class="fact"><strong>Anchor:</strong> the official Jamboo Savari runs from Balarama Gate to Bannimantap, with Nandi Dhwaja puja before the procession. <a href="https://mysoredasara.gov.in/procession" target="_blank" rel="noopener">Official procession</a>.</p>
+          <button class="open-link" type="button" data-open="3">Open picture IV &rarr;</button>
+        </article>
+        <article class="chapter-card">
+          <span class="tag">V &middot; night at Bannimantap</span>
+          <h3>The ground catches fire</h3>
+          <p>Horses cut through amber pools, a pyramid of acrobats holds its breath, and sparks climb above the torchlight parade.</p>
+          <p class="fact"><strong>Anchor:</strong> the Torchlight Parade closes Vijayadashami at Bannimantap; the official 2026 programme placed it at 7 p.m. <a href="https://mysoredasara.gov.in/schedule" target="_blank" rel="noopener">Official schedule</a>.</p>
+          <button class="open-link" type="button" data-open="4">Open picture V &rarr;</button>
+        </article>
+        <article class="chapter-card">
+          <span class="tag">VI &middot; blue hour</span>
+          <h3>The city answers in light</h3>
+          <p>Bulbs trace the arches the pen drew. The pond breaks every line into smaller ones, and the last movement is water and footsteps.</p>
+          <p class="fact"><strong>Anchor:</strong> Karnataka Tourism gives about 97,000 bulbs for the palace illumination, with the Chamundi Hill gopuram lit as well. <a href="https://karnatakatourism.org/en/blogs/mysuru-dasara/" target="_blank" rel="noopener">Karnataka Tourism</a>.</p>
+          <button class="open-link" type="button" data-open="5">Open picture VI &rarr;</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="researchTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 id="researchTitle">What the research <em>changes</em></h2>
+          <p>Looking closely at photographs and primary sources overturns several easy captions. These findings shape what the picture may claim, and what it should leave open.</p>
+        </div>
+
+        <div class="finding-grid">
+          <article class="finding wide">
+            <span class="k">01 &middot; origin</span>
+            <h3>Inheritance with repeated reinvention</h3>
+            <p>The strongest account is not a single founding in 1610. Vijayanagara&rsquo;s Mahanavami at Hampi supplies a visual and political vocabulary of sovereignty, corroborated by the Mahanavami Dibba and travellers&rsquo; accounts. Raja Wadiyar I&rsquo;s observance at Srirangapatna in 1610 is the conventional start of the Wadiyar tradition, and a 1648 court poem describes an elaborate celebration in 1647. Neither proves an unchanged annual rite.</p>
+            <p class="src">Sources: <a href="https://ia800701.us.archive.org/18/items/hampi00deva/hampi00deva.pdf" target="_blank" rel="noopener">Archaeological Survey of India, Hampi</a>; <a href="https://www.thehindu.com/news/national/karnataka/when-medieval-travellers-watched-the-great-feast/article32887613.ece" target="_blank" rel="noopener">The Hindu</a>; <a href="https://archive.org/details/in.ernet.dli.2015.181403" target="_blank" rel="noopener">Rao, 1936</a>.</p>
+          </article>
+
+          <article class="finding narrow">
+            <span class="k">02 &middot; the hill</span>
+            <h3>Chamundi Hill has its own chronology</h3>
+            <p>A twelfth-century Hoysala inscription records pilgrimage to Shiva as Sri Mahabala. The hill&rsquo;s dominant identity shifted toward Chamundeshwari later. The buffalo-demon victory is sacred narrative, not evidence for a historical king Mahisha.</p>
+            <p class="src">Sources: <a href="https://repository.arizona.edu/bitstream/handle/10150/631038/History_Heritage_and_Myth.pdf?sequence=1" target="_blank" rel="noopener">Simmons</a>; <a href="https://archaeology.karnataka.gov.in/storage/pdf-files/Mysuru.pdf" target="_blank" rel="noopener">Karnataka Archaeology</a>; <a href="https://www.thehindu.com/news/national/karnataka/conjuring-history-out-of-mythology/article67416582.ece" target="_blank" rel="noopener">The Hindu</a>.</p>
+          </article>
+
+          <article class="finding narrow">
+            <span class="k">03 &middot; two festivals</span>
+            <h3>Royal and civic Dasara run in parallel</h3>
+            <p>The Wadiyar household keeps its own rites, including homas, abhishekas, khas durbar, and Banni worship. The state programme runs culture, sport, and the public procession. Civic processions from 1970 and the first state-sponsored Jamboo Savari in 1975 belong to that second history.</p>
+            <p class="src">Sources: <a href="https://www.thehindu.com/news/national/karnataka/religious-rites-ceremonial-traditions-mark-wadiyars-dasara/article70118012.ece" target="_blank" rel="noopener">The Hindu</a>; <a href="https://www.deccanherald.com/amp/story/india/karnataka/mysuru/the-lasting-romance-of-mysuru-dasara-3736549" target="_blank" rel="noopener">Deccan Herald</a>.</p>
+          </article>
+
+          <article class="finding narrow">
+            <span class="k">04 &middot; the howdah</span>
+            <h3>80 kg of gold, about 750 kg in all</h3>
+            <p>The Palace Board describes a wooden howdah covered with 80 kg of gold sheets. Approximately 750 kg is total weight. The goddess replaced the king in the howdah only in the 1970s, when Jayachamarajendra Wadiyar was the last royal rider.</p>
+            <p class="src">Sources: <a href="https://mysorepalace.karnataka.gov.in/golden_howdah.html" target="_blank" rel="noopener">Palace Board</a>; <a href="https://www.thehindu.com/news/national/karnataka/an-innovation-that-became-a-tradition/article70118188.ece" target="_blank" rel="noopener">The Hindu</a>.</p>
+          </article>
+
+          <article class="finding narrow">
+            <span class="k">05 &middot; the stage</span>
+            <h3>The present palace is a later setting</h3>
+            <p>Amba Vilas was begun in 1897 and completed in 1912, after the 1799 subsidiary restoration and the 1831 to 1881 commission administration. Its arcaded front and domes stage a colonial-era royal Dasara, not a timeless sixteenth-century one.</p>
+            <p class="src">Sources: <a href="https://mysorepalace.karnataka.gov.in/Kan_Palace.pdf" target="_blank" rel="noopener">Palace history</a>; <a href="https://karnatakajudiciary.kar.nic.in/history.php" target="_blank" rel="noopener">Karnataka High Court history</a>.</p>
+          </article>
+
+          <article class="finding wide">
+            <span class="k">06 &middot; calendar</span>
+            <h3>Dates and titles need care</h3>
+            <p>The 2025 festival ran from 22 September to 2 October, an eleven-day edition attributed to the lunar calendar. The official 2026 programme gave 11 to 21 October, even while calling Dasara &ldquo;ten days and nine nights&rdquo; elsewhere. The preview keeps the actual dates and flags the inconsistency rather than smoothing it over. The phrase &ldquo;Sri Chamundeshwari Vahini&rdquo; was not found in the sources consulted for this study, so the concept does not use it.</p>
+            <p class="src">Sources: <a href="https://mysoredasara.gov.in/schedule" target="_blank" rel="noopener">Official schedule</a>; <a href="https://mysoredasara.gov.in/faq" target="_blank" rel="noopener">Official FAQ</a>; <a href="https://www.thehindu.com/news/national/karnataka/mysuru-dasara-a-tradition-steeped-in-history/article70076770.ece" target="_blank" rel="noopener">The Hindu</a>.</p>
+          </article>
+        </div>
+
+        <div class="history-note">
+          <div>
+            <span class="k">Working timeline</span>
+            <h3>Five layers, not one line</h3>
+            <p>The scroll is arranged by light, but the history is cumulative. Each era leaves a different answer to who holds the centre of the picture.</p>
+          </div>
+          <div class="history-list">
+            <article><h4>12th century</h4><p>A Hoysala-period inscription records pilgrimage to Sri Mahabala on Chamundi Hill. No Dasara link is demonstrated. <a href="https://repository.arizona.edu/bitstream/handle/10150/631038/History_Heritage_and_Myth.pdf?sequence=1" target="_blank" rel="noopener">Simmons</a></p></article>
+            <article><h4>1610</h4><p>Raja Wadiyar I celebrates at Srirangapatna, the conventional start of the Wadiyar tradition. <a href="https://archive.org/details/in.ernet.dli.2015.181403" target="_blank" rel="noopener">Rao, 1936</a></p></article>
+            <article><h4>1897&ndash;1912</h4><p>The present Amba Vilas Palace is built, giving the procession its enduring modern backdrop. <a href="https://mysorepalace.karnataka.gov.in/Kan_Palace.pdf" target="_blank" rel="noopener">Palace Board</a></p></article>
+            <article><h4>1970&ndash;1975</h4><p>The goddess is placed in the howdah; the state sponsors the Jamboo Savari for the first time. <a href="https://www.thehindu.com/news/national/karnataka/an-innovation-that-became-a-tradition/article70118188.ece" target="_blank" rel="noopener">The Hindu</a></p></article>
+            <article><h4>From 2004</h4><p>Yuva Dasara, Aahara Mela, and wider multi-venue programming expand the civic festival. <a href="https://www.thehindu.com/news/national/karnataka/mysuru-transformed-into-a-hub-of-dasara-festival-in-the-state/article70105208.ece" target="_blank" rel="noopener">The Hindu</a></p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pictures wrap" id="pictures" aria-labelledby="picturesTitle">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 id="picturesTitle">The pictures behind <em>the picture</em></h2>
+        <p>Fourteen references were studied for composition, not copied. Each link opens the original. Only the Commons files carry open licences; newspaper and government photographs stay reference-only.</p>
+      </div>
+
+      <div class="picture-ledger">
+        <div class="picture-list">
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Mysore_palace_in_lights.jpg" target="_blank" rel="noopener"><span class="n">01</span><div><h3>Palace in lights</h3><p>Symmetrical facade, bulb points tracing domes and arches. Komalvermarjn, CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Ornament_Arch_Darbar_Hall_Mysore_Palace_Dec23_A7C_08281.jpg" target="_blank" rel="noopener"><span class="n">02</span><div><h3>Ornament arch, Durbar Hall</h3><p>Nested cusped arch, floral stucco, granite pillar. Timothy A. Gonsalves, CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Yellow_coloured_Gopuram_of_Sri_Chamundeshwari_Temple.jpg" target="_blank" rel="noopener"><span class="n">03</span><div><h3>Chamundeshwari gopuram</h3><p>Ochre tapering tower with stacked niches. Sharvarism, CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://www.newindianexpress.com/good-news/2024/Oct/13/jamboo-savari-lights-up-mysuru" target="_blank" rel="noopener"><span class="n">04</span><div><h3>Jamboo Savari, 2024</h3><p>Abhimanyu carrying the golden howdah. Editorial reference only, New Indian Express.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://www.etvbharat.com/english/state/karnataka/mysore-dasara-yaduveer-wadiyar-performs-nandi-dhwaja-puja-on-vijayadashami/na20211015163917750" target="_blank" rel="noopener"><span class="n">05</span><div><h3>Nandi Dhwaja puja</h3><p>The ritual standard before the procession. Editorial reference only, ETV Bharat.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Dollu_Kunitha_Dance.jpg" target="_blank" rel="noopener"><span class="n">06</span><div><h3>Dollu Kunitha</h3><p>Waist-level barrel drums, arcs and rows. CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Veeragaase_01.JPG" target="_blank" rel="noopener"><span class="n">07</span><div><h3>Veeragase</h3><p>Frontal stance, bent limbs, sharp diagonals. CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Kamsale1.jpg" target="_blank" rel="noopener"><span class="n">08</span><div><h3>Kamsale</h3><p>Paired performers with small circular hand cymbals. CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Pooja_Kunitha01.JPG" target="_blank" rel="noopener"><span class="n">09</span><div><h3>Pooja Kunitha</h3><p>Dancer balancing a tall decorated bamboo structure. CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://mysoredasara.gov.in/gallery" target="_blank" rel="noopener"><span class="n">10</span><div><h3>Torchlight gallery</h3><p>Torch formations and night arena. Government reference only, official gallery.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://mysoredasara.gov.in/illumination" target="_blank" rel="noopener"><span class="n">11</span><div><h3>Illuminated archway</h3><p>Bulb rows outlining a gateway. Government reference only, official illumination page.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Mysore_-_Flower_vendors.jpg" target="_blank" rel="noopener"><span class="n">12</span><div><h3>Flower vendors</h3><p>Mounded marigold and jasmine heaps. Christopher J. Fynn, CC BY-SA 4.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://commons.wikimedia.org/wiki/File:Mysore_Silk_Saree.jpg" target="_blank" rel="noopener"><span class="n">13</span><div><h3>Mysore silk and zari</h3><p>Parallel borders and a wide patterned band. Kiranravikumar, CC BY-SA 3.0.</p></div><span class="arrow">&nearr;</span></a>
+          <a class="picture-row" href="https://mysoredasara.gov.in/gallery" target="_blank" rel="noopener"><span class="n">14</span><div><h3>Aahara Mela</h3><p>Stalls, vessels, and crowds at the food fair. Government reference only.</p></div><span class="arrow">&nearr;</span></a>
+        </div>
+
+        <aside class="visual-notes">
+          <h3>Visual grammar</h3>
+          <p>The palette is a warm festival atlas, not a European town with saris added. Paper, stone, and foliage carry most of the area. Cloth and shadow take a quarter. Ritual accents, marigold, vermilion, gold, and lamp amber, stay near five percent.</p>
+          <div class="swatch-row" aria-label="Concept palette">
+            <div class="swatch" style="background:#f2e6cb"><span>Paper</span></div>
+            <div class="swatch" style="background:#b79a73"><span>Stone</span></div>
+            <div class="swatch" style="background:#a6533c"><span>Terracotta</span></div>
+            <div class="swatch" style="background:#26636a"><span>Peacock</span></div>
+            <div class="swatch" style="background:#192b46"><span>Indigo</span></div>
+          </div>
+          <p>The palace is drawn as an arcaded mass with a central tower and domed square towers. The temple is a seven-tier Dravidian gopuram. Elephant anatomy comes first; the howdah is a small pavilion placed only on the lead elephant. Light changes through four scripts: day, dusk, illumination, and torch.</p>
+          <div class="material-line"><span>vector ink</span><span>paper wash</span><span>bulb paths</span><span>torch points</span><span>flower petals</span><span>pond ripples</span></div>
+          <p style="margin-top:18px">No photograph is embedded or traced. The panorama uses original geometry, repeated motifs, gradients, and seeded variation. The night background token follows the official site&rsquo;s <code>#0b0511</code>; all other colours are interpretive working tokens, not measured samples.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="borrow wrap" aria-labelledby="borrowTitle">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 id="borrowTitle">What we borrow from <em>Izlune</em></h2>
+        <p><a href="https://github.com/kevintngo/izlune-town" target="_blank" rel="noopener">Izlune Town</a> is a town in ink and watercolour, cut open to show every room, drawn and filmed by Blood. We take its pipeline and cadence, not its subject or its 75 MiB payload.</p>
+      </div>
+      <div class="borrow-table">
+        <div class="borrow-col">
+          <h3>Bring into <em>Dasara</em></h3>
+          <p>Structural ideas that survive the change of world.</p>
+          <ol>
+            <li>A route-shaped world manifest: hill, palace, procession road, arena, and palace pond as bounded scenes with deep-linkable anchors.</li>
+            <li>Static scenery baked once; elephants, drummers, dancers, horses, and crowds packed as small cast tracks with depth and facing.</li>
+            <li>Three cadences: display-rate camera, 12 Hz performers, and a slow ambient boil in ink, water, flags, and fire.</li>
+            <li>Native offline baking with selective rebuilds, resolution-independent strokes, and wasm re-inking at each zoom.</li>
+            <li>A shared scene and timeline feeding both the interactive page and an offline film, with music rendered separately.</li>
+          </ol>
+        </div>
+        <div class="borrow-col leave">
+          <h3>Leave <em>behind</em></h3>
+          <p>Choices that do not fit this picture or this machine.</p>
+          <ol>
+            <li>A 75 MiB base64 JavaScript bundle. Use versioned files, HTTP caching, and a small manifest.</li>
+            <li>A single inaccessible canvas. Keep focusable landmarks, captions, a keyboard path, and a readable research layer.</li>
+            <li>Assuming film audio answers interaction. The live page needs a separate, muted-by-default Web Audio layer.</li>
+            <li>A free-roaming 3D town. Dasara is a processional route with a fixed visual spine and two night scenes.</li>
+            <li>Copying the renderer wholesale. Test a simple depth-sorted 2.5D slice before committing to ray-traced lighting.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="build" id="build" aria-labelledby="buildTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 id="buildTitle">The Blood build <em>after approval</em></h2>
+          <p>Blood fits the shape of this project unusually well: native scene generation, WebAssembly tile inking, and offline film from one language. It is also early pre-alpha, so the plan starts with small spikes and a fallback.</p>
+        </div>
+
+        <div class="build-steps">
+          <article class="build-step">
+            <span class="n">01</span>
+            <h3>Pin and bake</h3>
+            <p>Create a new Blood package pinned to one exact compiler. Author one palace arch, one elephant, and a short procession group. Bake static stroke patches and washes natively, with selective rebuilds per scene.</p>
+          </article>
+          <article class="build-step">
+            <span class="n">02</span>
+            <h3>Re-ink in the browser</h3>
+            <p>Compile the tile rasterizer to wasm and let workers re-ink 512 pixel tiles at the current zoom on Canvas 2D. Keep the browser shell, accessibility, and Web Audio in small JavaScript modules, not in wasm.</p>
+          </article>
+          <article class="build-step">
+            <span class="n">03</span>
+            <h3>Move the cast</h3>
+            <p>Pack elephant, drummer, dancer, horse, and crowd cels at 12 Hz with depth and visibility blocks. Add a slower paper boil and a true reduced-motion still mode. Start depth-sorted 2.5D; earn any ray tracing.</p>
+          </article>
+          <article class="build-step">
+            <span class="n">04</span>
+            <h3>Film and sound</h3>
+            <p>Reuse the same baked scenes and timeline for a short 1200 pixel, 60 fps film cut to musical bars. Render score stems offline, mix to WAV, and encode with ffmpeg. The live page keeps its own opt-in sound layer.</p>
+          </article>
+        </div>
+
+        <div class="build-meta">
+          <div class="build-box">
+            <h3>Why Blood, and why carefully</h3>
+            <p>Blood compiles to native code and WebAssembly, uses ownership without a garbage collector, and ships first-party math, image, GPU, and offline audio packages. Izlune proves the complete pattern: native bake, wasm tiles, 12 Hz cast, and a 75-second film.</p>
+            <p>But the public compiler repository was created on 12 December 2026, reached v0.0.28 on 30 December, and warns that pre-1.0 releases do not promise backward compatibility. Pin the toolchain, budget for migration, and keep a fallback renderer.</p>
+            <p class="src" style="color:rgba(243,230,207,.62)">Sources: <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Blood repository</a>; <a href="https://github.com/kevintngo/izlune-town" target="_blank" rel="noopener">Izlune Town</a>; <a href="https://github.com/anomalyco/blood/blob/main/docs/targets.md" target="_blank" rel="noopener">build targets</a>.</p>
+          </div>
+          <div class="build-box">
+            <h3>Local readiness and the first gate</h3>
+            <p>Blood 0.0.25 is already installed on this Mac. Izlune pins 0.0.26; the latest release is 0.0.28. There is no <code>wasm-ld</code> on the machine yet, so browser linking needs LLVM and LLD or a supplied linker path.</p>
+            <p>The first approval covers one half-day spike, not a large build. It tests whether Izlune&rsquo;s single-room bake still runs on the pinned compiler, and whether peak memory fits this 8 GB M2. Only then would we install the wasm toolchain and run the Dasara vertical slice.</p>
+            <p class="src" style="color:rgba(243,230,207,.62)">Related package docs: <a href="https://github.com/anomalyco/blood/tree/main/pkg/math" target="_blank" rel="noopener">math</a>; <a href="https://github.com/anomalyco/blood/tree/main/pkg/svg" target="_blank" rel="noopener">svg</a>; <a href="https://github.com/anomalyco/blood/tree/main/pkg/audio" target="_blank" rel="noopener">audio</a>.</p>
+          </div>
+        </div>
+
+        <div class="gate">
+          <div>
+            <span class="k">Decision gate</span>
+            <h3>Approve the direction, then we build.</h3>
+          </div>
+          <div>
+            <p><strong>What is ready now:</strong> the research, the six-window concept, this interactive panorama, the palette, the borrowed pipeline, and a time-boxed Blood spike plan. No Blood source has been written.</p>
+            <p><strong>What approval unlocks:</strong> first the native reproduction spike, then a Dasara vertical slice with one palace bay, one elephant, one percussion group, a zoomable tile scene, and a ten-second film. If Blood fails the spike, the same design moves to the web stack without losing the research or the art direction.</p>
+            <p><strong>What to tell me:</strong> whether the six-window route and drawn-open cutaway should stay, which window matters most, and whether sound stays opt-in and synthesized.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>DASARA</strong>
+        <p>A City Drawn Open, concept study. Research compiled 31 December 2026 from official Mysuru Dasara pages, Palace Board material, Wikimedia Commons references, The Hindu, Deccan Herald, and the Blood and Izlune Town repositories.</p>
+      </div>
+      <p><a href="https://karnatakatourism.org/en/blogs/mysuru-dasara/" target="_blank" rel="noopener">Karnataka Tourism</a> &middot; <a href="https://mysoredasara.gov.in/" target="_blank" rel="noopener">Mysuru Dasara</a> &middot; <a href="https://github.com/kevintngo/izlune-town" target="_blank" rel="noopener">Izlune Town</a> &middot; <a href="https://blood-lang.org" target="_blank" rel="noopener">Blood</a></p>
+    </div>
+  </footer>
+
+  <dialog class="chapter-dialog" id="chapterDialog" aria-label="Picture note">
+    <div class="dialog-inner" id="dialogContent"></div>
+  </dialog>
+
+  <script src="art.js"></script>
+  <script src="chapters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
