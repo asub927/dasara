@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalaratri in ink and wash · Day 7 Blood wasm pass</title>
+  <meta name="description" content="A Blood WebAssembly ink and wash pass over the code-drawn Day 7 Kalaratri leaf.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&family=Noto+Serif+Kannada:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel" aria-labelledby="page-title">
+      <p class="eyebrow">Day 07 · Blood wasm pass</p>
+      <h1 id="page-title">Kalaratri in <em>ink and wash</em></h1>
+      <p class="lede">The approved Kalaratri leaf is drawn by Blood, then developed in the browser by a small wasm module: a sepia underpainting, a pigment wash that spreads from the figure, pooled ink on drawn edges, and drifting motes.</p>
+
+      <div class="controls">
+        <div class="control-row">
+          <button class="btn" id="replay" type="button">Replay wash</button>
+          <button class="btn ghost" id="ink-toggle" type="button" aria-pressed="true">Ink and wash</button>
+        </div>
+
+        <div>
+          <label class="slider-label" for="phase">
+            <span>Wash phase</span>
+            <output id="phase-out" for="phase">0%</output>
+          </label>
+          <input id="phase" type="range" min="0" max="100" value="0" step="1">
+        </div>
+
+        <label class="check" id="motes-label" for="motes-toggle">
+          <input id="motes-toggle" type="checkbox" checked>
+          <span>Drifting fireflies and petals</span>
+        </label>
+
+        <p class="note" id="motion-note" hidden>Reduced motion is on. The finished leaf is shown without automatic motion, and the wash can be scrubbed by hand.</p>
+        <p class="status" id="status" role="status" aria-live="polite">Preparing the leaf</p>
+      </div>
+
+      <hr class="rule">
+
+      <dl class="metrics" aria-label="Measured runtime values">
+        <div class="metric"><dt>Wasm module</dt><dd id="m-wasm">…</dd></div>
+        <div class="metric"><dt>Blood SVG</dt><dd id="m-svg">…</dd></div>
+        <div class="metric"><dt>Field prepare</dt><dd id="m-prepare">…</dd></div>
+        <div class="metric"><dt>Final bake</dt><dd id="m-final">…</dd></div>
+        <div class="metric"><dt>Reveal frame</dt><dd id="m-reveal">…</dd></div>
+        <div class="metric"><dt>Motes frame</dt><dd id="m-motes">…</dd></div>
+      </dl>
+
+      <hr class="rule">
+
+      <ul class="details">
+        <li><strong>One drawing source.</strong> The art comes from <code>out/day7-art.svg</code>, generated in Blood. The plaque lettering is drawn with Canvas text using the page fonts.</li>
+        <li><strong>Pixel work in wasm.</strong> <code>ink_prepare</code> builds a per-pixel look once. <code>ink_wash</code> blends the animated phase at 500 by 640, then <code>ink_wash</code> bakes the full 1000 by 1280 final. <code>ink_motes</code> paints a transparent 1000 by 1280 overlay.</li>
+        <li><strong>No stored bitmaps.</strong> There are no image files in this harness. The SVG is rasterised through a Blob URL at load, then read as RGBA pixels.</li>
+        <li><strong>Built with Blood 0.0.28.</strong> LLVM clang and wasm-ld produce the module. The study follows the web stage of <a href="https://github.com/kevintngo/izlune-town">Izlune Town</a> and the <a href="https://github.com/anomalyco/blood">Blood</a> wasm target.</li>
+      </ul>
+    </section>
+
+    <section class="visual" aria-label="Leaf preview">
+      <figure class="stage">
+        <div class="canvas-wrap">
+          <canvas id="leaf" width="1000" height="1280" role="img" aria-label="Day 7 Kalaratri, a code-drawn Mysore painting with a sepia ink draft and mineral colour wash"></canvas>
+          <canvas id="motes" width="1000" height="1280" aria-hidden="true"></canvas>
+          <div class="veil" id="veil">
+            <span id="veil-text">Preparing ink and wash</span>
+            <div class="veil-bar" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span>Day 07 · Kalaratri · Saptami</span>
+          <span id="caption-mode">Sepia draft</span>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="fallback" style="padding: 24px">This study needs JavaScript to load the wasm module and draw the leaf. Run <code>./build.sh</code> and serve this folder over HTTP.</p>
+  </noscript>
+
+  <script src="./stage.js" defer></script>
+</body>
+</html>

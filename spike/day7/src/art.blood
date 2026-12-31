@@ -779,7 +779,7 @@ priv fn petals(mut s: str) {
     }
 }
 
-pub fn leaf_svg() -> str {
+priv fn leaf_svg_with(lettering: bool) -> str {
     let s = "<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='1280' viewBox='0 0 1000 1280' role='img' aria-labelledby='day7Title day7Desc'>"
     s.push("<title id='day7Title'>Day 7, Kalaratri: a code-drawn Mysore painting</title>")
     s.push("<desc id='day7Desc'>Saptami. Kalaratri with a fierce third eye, four arms holding a trident, vajra, scimitar and cup, seated beneath a gold torana before an eclipse and a lotus pond, with her donkey vahana below. Drawn entirely in Blood source code.</desc>")
@@ -798,7 +798,20 @@ pub fn leaf_svg() -> str {
     pillars(mut s)
     arch_ornaments(mut s)
     frame_front(mut s)
-    plaque_text(mut s)
+    if lettering {
+        plaque_text(mut s)
+    }
     s.push("</svg>")
     s
+}
+
+// The browser shell rasterizes this art-only SVG, runs the Blood wasm ink
+// pass over its pixels, and draws the plaque lettering with webfonts itself.
+pub fn leaf_art_svg() -> str {
+    leaf_svg_with(false)
+}
+
+// Standalone SVG with plaque lettering for direct browser display.
+pub fn leaf_svg() -> str {
+    leaf_svg_with(true)
 }

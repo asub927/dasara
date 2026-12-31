@@ -15,6 +15,15 @@ test "the Day 7 leaf has the fixed 1000 by 1280 composition" {
     assert markup.len() > 150000u64
 }
 
+test "the art-only SVG keeps plaque lettering in the browser shell" {
+    let art = leaf_art_svg()
+    assert art.contains("id='day7Title'")
+    assert art.contains("id='day7Desc'")
+    assert !art.contains("<text")
+    assert art.contains("M 96 1175 l 5 -6 l 5 6 l -5 6 Z")
+    assert leaf_svg().contains("DAY 07 · KALARATRI")
+}
+
 test "the leaf is drawn from vectors, not embedded images" {
     let markup = leaf_svg()
     assert !markup.contains("<image")

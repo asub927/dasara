@@ -7,4 +7,5 @@ Package {
         Dep { name: "svg", source: .Blood }
         Dep { name: "image", source: .Blood }
     ]
+    ffi: Ffi { symbols: ["ink_*"] }
 }

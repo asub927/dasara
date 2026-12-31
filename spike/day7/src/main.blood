@@ -9,6 +9,8 @@ pub fn main() fails { std.sys.IoError, svg.Error, image.Error } {
         let markup = leaf_svg()
         let svg_path = "${out}/day7.svg"
         std.sys.Fs.write(svg_path, std.bytes.of_str(markup))?
+        let art_path = "${out}/day7-art.svg"
+        std.sys.Fs.write(art_path, std.bytes.of_str(leaf_art_svg()))?
         let surface = svg.render(std.bytes.of_str(markup), LEAF_WIDTH, LEAF_HEIGHT)?
         let png = image.png_encode(image.Image {
             w: surface.width.to_u32(),

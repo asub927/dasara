@@ -1,0 +1,432 @@
+namespace day7
+
+// Procedural ink and wash pass for the Day 7 leaf.
+//
+// Callers load the Blood-drawn SVG as RGBA pixels, then call reveal_leaf:
+//   phase 0.0  warm sepia underpainting
+//   phase 0.5  colour blooming outward through a noise field
+//   phase 1.0  mineral colour, paper tooth, contour pooling, gold stipple
+//
+// motes writes a transparent overlay with fireflies and drifting petals.
+// Both functions are deterministic for a given resolution, phase, and time.
+
+const LOGICAL_W: f32 = 1000.0
+const LOGICAL_H: f32 = 1280.0
+const GOLD_R: f32 = 255.0
+const GOLD_G: f32 = 202.0
+const GOLD_B: f32 = 112.0
+
+// A fast avalanche mix used for paper tooth, noise lattice corners, and mote
+// phases. Wrapping arithmetic is intentional.
+@overflow(wrap) @inline(always)
+priv fn mix32(n: u32) -> u32 {
+    let h = n * 0x9E3779B1
+    h = (h ^ (h >> 15)) * 0x85EBCA77
+    h = (h ^ (h >> 13)) * 0xC2B2AE3D
+    h ^ (h >> 16)
+}
+
+@overflow(wrap) @inline(always)
+priv fn hash2(a: u32, b: u32) -> u32 {
+    mix32((a * 0x27D4EB2F) ^ (b * 0x165667B1) ^ 0x9E3779B9)
+}
+
+@inline(always)
+priv fn unit(h: u32) -> f32 { h.to_f32() * 0.00000000023283064 }
+
+@inline(always)
+priv fn sat(x: f32) -> f32 { std.f32.min(std.f32.max(x, 0.0), 1.0) }
+
+@inline(always)
+priv fn clampf(x: f32, lo: f32, hi: f32) -> f32 { std.f32.min(std.f32.max(x, lo), hi) }
+
+@inline(always)
+priv fn absf(x: f32) -> f32 { if x < 0.0 { -x } else { x } }
+
+@inline(always)
+priv fn smooth(a: f32, b: f32, x: f32) -> f32 {
+    let t = sat((x - a) / (b - a))
+    t * t * (3.0 - 2.0 * t)
+}
+
+@inline(always)
+priv fn ease(t: f32) -> f32 { t * t * t * (t * (t * 6.0 - 15.0) + 10.0) }
+
+// Bilinear value noise in the range minus one to one.
+priv fn vnoise(x: f32, y: f32, seed: u32) -> f32 {
+    let xf = std.f32.floor(x)
+    let yf = std.f32.floor(y)
+    let ix = xf.to_u32()
+    let iy = yf.to_u32()
+    let fx = ease(x - xf)
+    let fy = ease(y - yf)
+    let hx = ix + seed * 3u32
+    let c00 = unit(hash2(hx, iy))
+    let c10 = unit(hash2(hx + 1u32, iy))
+    let c01 = unit(hash2(hx, iy + 1u32))
+    let c11 = unit(hash2(hx + 1u32, iy + 1u32))
+    let top = c00 + (c10 - c00) * fx
+    let bot = c01 + (c11 - c01) * fx
+    (top + (bot - top) * fy) * 2.0 - 1.0
+}
+
+@inline(always)
+priv fn lum_at(base: [u8], at: u64) -> f32 {
+    base[at].to_f32() * 0.299 + base[at + 1u64].to_f32() * 0.587 + base[at + 2u64].to_f32() * 0.114
+}
+
+// Edge strength from the luminance gradient of the unwashed SVG raster. The outline
+// pass uses this to pool dark ink along the drawn edges.
+priv fn edge_at(base: [u8], w: u32, h: u32, ix: u32, iy: u32) -> f32 {
+    if ix == 0u32 || iy == 0u32 || ix + 1u32 >= w || iy + 1u32 >= h { return 0.0 }
+    let w64 = w.to_u64()
+    let row = iy.to_u64() * w64
+    let up = (iy - 1u32).to_u64() * w64
+    let down = (iy + 1u32).to_u64() * w64
+    let xl = (ix - 1u32).to_u64()
+    let xr = (ix + 1u32).to_u64()
+    let x = ix.to_u64()
+    let gx = lum_at(base, (row + xr) * 4u64) - lum_at(base, (row + xl) * 4u64)
+    let gy = lum_at(base, (down + x) * 4u64) - lum_at(base, (up + x) * 4u64)
+    sat((absf(gx) + absf(gy)) / 170.0)
+}
+
+// Composite an additive light source onto the transparent overlay. Colour is
+// kept unpremultiplied in RGBA8 for Canvas ImageData; alpha grows with light.
+priv fn add_light(mut out: [u8], at: u64, sr: f32, sg: f32, sb: f32, add: f32) {
+    let da = out[at + 3u64].to_f32() / 255.0
+    let dr = out[at].to_f32() * da
+    let dg = out[at + 1u64].to_f32() * da
+    let db = out[at + 2u64].to_f32() * da
+    let na = sat(da + add - da * add)
+    if na <= 0.00001 { return }
+    let rp = clampf(dr + sr * add, 0.0, na * 255.0)
+    let gp = clampf(dg + sg * add, 0.0, na * 255.0)
+    let bp = clampf(db + sb * add, 0.0, na * 255.0)
+    out[at] = (rp / na + 0.5).to_u8()
+    out[at + 1u64] = (gp / na + 0.5).to_u8()
+    out[at + 2u64] = (bp / na + 0.5).to_u8()
+    out[at + 3u64] = (na * 255.0 + 0.5).to_u8()
+}
+
+// Standard source-over composite for petals. Both colours are unpremultiplied.
+priv fn over_pixel(mut out: [u8], at: u64, sr: f32, sg: f32, sb: f32, sa: f32) {
+    let da = out[at + 3u64].to_f32() / 255.0
+    let dr = out[at].to_f32() * da
+    let dg = out[at + 1u64].to_f32() * da
+    let db = out[at + 2u64].to_f32() * da
+    let oa = sa + da * (1.0 - sa)
+    if oa <= 0.00001 { return }
+    let rp = sr * sa + dr * (1.0 - sa)
+    let gp = sg * sa + dg * (1.0 - sa)
+    let bp = sb * sa + db * (1.0 - sa)
+    out[at] = (clampf(rp / oa, 0.0, 255.0) + 0.5).to_u8()
+    out[at + 1u64] = (clampf(gp / oa, 0.0, 255.0) + 0.5).to_u8()
+    out[at + 2u64] = (clampf(bp / oa, 0.0, 255.0) + 0.5).to_u8()
+    out[at + 3u64] = (oa * 255.0 + 0.5).to_u8()
+}
+
+// Soft radial firefly with a bright core. Pixel window is clipped to bounds.
+priv fn draw_glow(mut out: [u8], w: u32, h: u32, cx: f32, cy: f32, radius: f32, strength: f32) {
+    let wf = w.to_f32()
+    let hf = h.to_f32()
+    let x0 = std.f32.floor(clampf(cx - radius, 0.0, wf)).to_u32()
+    let x1 = std.f32.floor(clampf(cx + radius + 1.0, 0.0, wf)).to_u32()
+    let y0 = std.f32.floor(clampf(cy - radius, 0.0, hf)).to_u32()
+    let y1 = std.f32.floor(clampf(cy + radius + 1.0, 0.0, hf)).to_u32()
+    if x0 >= x1 || y0 >= y1 { return }
+    let w64 = w.to_u64()
+    let iy: u32 = y0
+    while iy < y1 {
+        let dy = iy.to_f32() + 0.5 - cy
+        let ix: u32 = x0
+        while ix < x1 {
+            let dx = ix.to_f32() + 0.5 - cx
+            let d = std.f32.sqrt(dx * dx + dy * dy) / radius
+            if d < 1.0 {
+                let fall = 1.0 - d
+                let soft = fall * fall
+                let core = sat(1.0 - d * 4.2)
+                let glow = (soft * 0.36 + core * core * 0.92) * strength
+                let at = (iy.to_u64() * w64 + ix.to_u64()) * 4u64
+                add_light(mut out, at, GOLD_R, GOLD_G, GOLD_B, sat(glow))
+            }
+            ix = ix + 1u32
+        }
+        iy = iy + 1u32
+    }
+}
+
+// Small rotated petal with a tapered outline and a soft one-pixel edge.
+priv fn draw_petal(mut out: [u8], w: u32, h: u32, cx: f32, cy: f32, angle: f32, plen: f32, pwid: f32, cr: f32, cg: f32, cb: f32, alpha: f32) {
+    let wf = w.to_f32()
+    let hf = h.to_f32()
+    let reach = plen + 1.0
+    let x0 = std.f32.floor(clampf(cx - reach, 0.0, wf)).to_u32()
+    let x1 = std.f32.floor(clampf(cx + reach + 1.0, 0.0, wf)).to_u32()
+    let y0 = std.f32.floor(clampf(cy - reach, 0.0, hf)).to_u32()
+    let y1 = std.f32.floor(clampf(cy + reach + 1.0, 0.0, hf)).to_u32()
+    if x0 >= x1 || y0 >= y1 { return }
+    let ca = std.f32.cos(angle)
+    let sa = std.f32.sin(angle)
+    let w64 = w.to_u64()
+    let iy: u32 = y0
+    while iy < y1 {
+        let dy = iy.to_f32() + 0.5 - cy
+        let ix: u32 = x0
+        while ix < x1 {
+            let dx = ix.to_f32() + 0.5 - cx
+            let u = dx * ca + dy * sa
+            let v = -dx * sa + dy * ca
+            let t = u / plen
+            if absf(t) < 1.0 {
+                let waist = pwid * (0.62 + 0.38 * (1.0 - t * t))
+                let vv = v / waist
+                let q = t * t + vv * vv
+                if q < 1.0 {
+                    let cov = sat((1.0 - q) * 3.4)
+                    let at = (iy.to_u64() * w64 + ix.to_u64()) * 4u64
+                    over_pixel(mut out, at, cr, cg, cb, sat(alpha * cov))
+                }
+            }
+            ix = ix + 1u32
+        }
+        iy = iy + 1u32
+    }
+}
+
+// Ink underpainting and mineral colour wash for one leaf frame.
+pub fn reveal_leaf(base: [u8], mut out: [u8], w: u32, h: u32, phase_in: f32) -> u32 {
+    if w == 0u32 || h == 0u32 { return 0u32 }
+    let need = w.to_u64() * h.to_u64() * 4u64
+    if base.len() < need || out.len() < need { return 0u32 }
+    let phase = sat(phase_in)
+    let wf = w.to_f32()
+    let hf = h.to_f32()
+    let w64 = w.to_u64()
+    let iy: u32 = 0u32
+    while iy < h {
+        let sy = LOGICAL_H * (iy.to_f32() + 0.5) / hf
+        let ix: u32 = 0u32
+        while ix < w {
+            let sx = LOGICAL_W * (ix.to_f32() + 0.5) / wf
+            let at = (iy.to_u64() * w64 + ix.to_u64()) * 4u64
+            let br = base[at].to_f32()
+            let bg = base[at + 1u64].to_f32()
+            let bb = base[at + 2u64].to_f32()
+            let l0 = br * 0.299 + bg * 0.587 + bb * 0.114
+
+            // Sepia ink draft: keeps the drawing's light and shade, drops hue.
+            let dr0 = 16.0 + l0 * 0.83
+            let dg0 = 14.0 + l0 * 0.77
+            let db0 = 13.0 + l0 * 0.68
+
+            // A noisy oval front spreads from the seated figure to the frame.
+            let dx = (sx - 500.0) / 590.0
+            let dy = (sy - 610.0) / 760.0
+            let radial = std.f32.sqrt(dx * dx + dy * dy)
+            let n1 = vnoise(sx * 0.0048, sy * 0.0048, 701u32)
+            let n2 = vnoise(sx * 0.0170, sy * 0.0170, 719u32)
+            let threshold = clampf(0.06 + radial * 0.38 + n1 * 0.16 + n2 * 0.075, 0.0, 0.72)
+            let wash = smooth(threshold, threshold + 0.24, phase)
+
+            // Paper tooth and broad pigment mottle reuse the same noise pair.
+            let tooth = unit(hash2(ix + 17u32, iy + 29u32)) * 2.0 - 1.0
+            let grain = 1.0 + tooth * 0.030 + n1 * 0.028 + n2 * 0.018
+            let dgr = dr0 * grain
+            let dgg = dg0 * grain
+            let dgb = db0 * grain
+
+            // Gold foil stipple: sparse warm flecks only in gilded pixels.
+            let goldish = br > 105.0 && bg > 72.0 && br > bb + 28.0 && bg > bb + 10.0 && (br - bg) < 68.0
+            let spark = unit(hash2(ix * 5u32 + 3u32, iy * 3u32 + 7u32))
+            let glint = if goldish && spark > 0.80 { (spark - 0.80) / 0.20 } else { 0.0 }
+            let wr = br * grain + glint * 20.0
+            let wg = bg * grain + glint * 15.0
+            let wb = bb * grain + glint * 7.0
+
+            // Pool dark ink along the strongest drawn edges of the base art.
+            let edge = edge_at(base, w, h, ix, iy)
+            let pool = edge * 0.11
+            let er = wr + (38.0 - wr) * pool
+            let eg = wg + (28.0 - wg) * pool
+            let eb = wb + (23.0 - wb) * pool
+
+            // Wet frontier: the advancing edge carries a slight darkening.
+            let rim = 4.0 * wash * (1.0 - wash)
+            let wet = 1.0 - rim * 0.14
+            let rr = (dgr + (er - dgr) * wash) * wet
+            let rg = (dgg + (eg - dgg) * wash) * wet
+            let rb = (dgb + (eb - dgb) * wash) * wet
+
+            out[at] = clampf(rr, 0.0, 255.0).to_u8()
+            out[at + 1u64] = clampf(rg, 0.0, 255.0).to_u8()
+            out[at + 2u64] = clampf(rb, 0.0, 255.0).to_u8()
+            out[at + 3u64] = 255u8
+            ix = ix + 1u32
+        }
+        iy = iy + 1u32
+    }
+    w * h
+}
+
+// Prepare the expensive per-pixel look once: sepia draft, final washed colour
+// with grain, edge pooling and gold stipple, and the noise threshold that says
+// when each pixel turns from draft to colour. The browser calls this once per
+// resolution, then calls wash_field every animation frame.
+//
+// Field layout, eight bytes per pixel:
+//   0..2 sepia draft RGB, 3 threshold scaled to 0..255,
+//   4..6 washed RGB,      7 opaque marker.
+pub fn prepare_field(base: [u8], mut field: [u8], w: u32, h: u32) -> u32 {
+    if w == 0u32 || h == 0u32 { return 0u32 }
+    let pixels = w.to_u64() * h.to_u64()
+    if base.len() < pixels * 4u64 || field.len() < pixels * 8u64 { return 0u32 }
+    let wf = w.to_f32()
+    let hf = h.to_f32()
+    let w64 = w.to_u64()
+    let iy: u32 = 0u32
+    while iy < h {
+        let sy = LOGICAL_H * (iy.to_f32() + 0.5) / hf
+        let ix: u32 = 0u32
+        while ix < w {
+            let sx = LOGICAL_W * (ix.to_f32() + 0.5) / wf
+            let pi = iy.to_u64() * w64 + ix.to_u64()
+            let at = pi * 4u64
+            let f = pi * 8u64
+            let br = base[at].to_f32()
+            let bg = base[at + 1u64].to_f32()
+            let bb = base[at + 2u64].to_f32()
+            let l0 = br * 0.299 + bg * 0.587 + bb * 0.114
+
+            let dr0 = 16.0 + l0 * 0.83
+            let dg0 = 14.0 + l0 * 0.77
+            let db0 = 13.0 + l0 * 0.68
+
+            let dx = (sx - 500.0) / 590.0
+            let dy = (sy - 610.0) / 760.0
+            let radial = std.f32.sqrt(dx * dx + dy * dy)
+            let n1 = vnoise(sx * 0.0048, sy * 0.0048, 701u32)
+            let n2 = vnoise(sx * 0.0170, sy * 0.0170, 719u32)
+            let threshold = clampf(0.06 + radial * 0.38 + n1 * 0.16 + n2 * 0.075, 0.0, 0.72)
+
+            let tooth = unit(hash2(ix + 17u32, iy + 29u32)) * 2.0 - 1.0
+            let grain = 1.0 + tooth * 0.030 + n1 * 0.028 + n2 * 0.018
+            let dgr = dr0 * grain
+            let dgg = dg0 * grain
+            let dgb = db0 * grain
+
+            let goldish = br > 105.0 && bg > 72.0 && br > bb + 28.0 && bg > bb + 10.0 && (br - bg) < 68.0
+            let spark = unit(hash2(ix * 5u32 + 3u32, iy * 3u32 + 7u32))
+            let glint = if goldish && spark > 0.80 { (spark - 0.80) / 0.20 } else { 0.0 }
+            let wr = br * grain + glint * 20.0
+            let wg = bg * grain + glint * 15.0
+            let wb = bb * grain + glint * 7.0
+
+            let edge = edge_at(base, w, h, ix, iy)
+            let pool = edge * 0.11
+            let er = wr + (38.0 - wr) * pool
+            let eg = wg + (28.0 - wg) * pool
+            let eb = wb + (23.0 - wb) * pool
+
+            field[f] = clampf(dgr, 0.0, 255.0).to_u8()
+            field[f + 1u64] = clampf(dgg, 0.0, 255.0).to_u8()
+            field[f + 2u64] = clampf(dgb, 0.0, 255.0).to_u8()
+            field[f + 3u64] = (threshold / 0.72 * 255.0 + 0.5).to_u8()
+            field[f + 4u64] = clampf(er, 0.0, 255.0).to_u8()
+            field[f + 5u64] = clampf(eg, 0.0, 255.0).to_u8()
+            field[f + 6u64] = clampf(eb, 0.0, 255.0).to_u8()
+            field[f + 7u64] = 255u8
+            ix = ix + 1u32
+        }
+        iy = iy + 1u32
+    }
+    w * h
+}
+
+// Cheap per-frame wash from a prepared field. This is the hot loop used by the
+// browser: two colour reads, one smoothstep, and the wet frontier darkening.
+pub fn wash_field(field: [u8], mut out: [u8], pixels: u32, phase_in: f32) -> u32 {
+    if pixels == 0u32 { return 0u32 }
+    let n = pixels.to_u64()
+    if field.len() < n * 8u64 || out.len() < n * 4u64 { return 0u32 }
+    let phase = sat(phase_in)
+    let i: u64 = 0u64
+    while i < n {
+        let f = i * 8u64
+        let o = i * 4u64
+        let threshold = field[f + 3u64].to_f32() * (0.72 / 255.0)
+        let s = smooth(threshold, threshold + 0.24, phase)
+        let wet = 1.0 - 4.0 * s * (1.0 - s) * 0.14
+        let r = (field[f].to_f32() + (field[f + 4u64].to_f32() - field[f].to_f32()) * s) * wet
+        let g = (field[f + 1u64].to_f32() + (field[f + 5u64].to_f32() - field[f + 1u64].to_f32()) * s) * wet
+        let b = (field[f + 2u64].to_f32() + (field[f + 6u64].to_f32() - field[f + 2u64].to_f32()) * s) * wet
+        out[o] = clampf(r, 0.0, 255.0).to_u8()
+        out[o + 1u64] = clampf(g, 0.0, 255.0).to_u8()
+        out[o + 2u64] = clampf(b, 0.0, 255.0).to_u8()
+        out[o + 3u64] = 255u8
+        i = i + 1u64
+    }
+    pixels
+}
+
+// Transparent animated overlay: eight fireflies in the arch sky and twelve
+// petals drifting down through the pavilion. Coordinates use the 1000 by 1280
+// leaf space and scale to the output buffer.
+pub fn motes(mut out: [u8], w: u32, h: u32, time: f32) -> u32 {
+    if w == 0u32 || h == 0u32 { return 0u32 }
+    let need = w.to_u64() * h.to_u64() * 4u64
+    if out.len() < need { return 0u32 }
+    let i: u64 = 0u64
+    while i < need {
+        out[i] = 0u8
+        i = i + 1u64
+    }
+    let sx = w.to_f32() / LOGICAL_W
+    let sy = h.to_f32() / LOGICAL_H
+
+    let f: u32 = 0u32
+    while f < 8u32 {
+        let side = f % 2u32
+        let k = f / 2u32
+        let base_x = if side == 0u32 { 154.0 + k.to_f32() * 27.0 } else { 846.0 - k.to_f32() * 27.0 }
+        let base_y = 330.0 + k.to_f32() * 168.0 + (unit(hash2(f + 7u32, 21u32)) - 0.5) * 64.0
+        let ph = unit(hash2(f + 13u32, 31u32)) * 6.2831853
+        let drift_x = 14.0 + k.to_f32() * 1.5
+        let x = base_x + std.f32.sin(time * (0.33 + k.to_f32() * 0.035) + ph) * drift_x + std.f32.sin(time * 0.71 + ph * 2.0) * 4.0
+        let y = base_y + std.f32.cos(time * (0.26 + k.to_f32() * 0.030) + ph * 1.4) * 11.0 + std.f32.sin(time * 0.53 + ph) * 3.5
+        let pulse = 0.5 + 0.5 * std.f32.sin(time * (1.05 + k.to_f32() * 0.17) + ph * 2.7)
+        let strength = 0.34 + 0.66 * pulse * pulse
+        let radius = (19.0 + k.to_f32() * 2.4) * sx
+        draw_glow(mut out, w, h, x * sx, y * sy, radius, strength)
+        f = f + 1u32
+    }
+
+    let p: u32 = 0u32
+    while p < 12u32 {
+        let seed = p + 101u32
+        let rx = unit(hash2(seed, 3u32))
+        let ry = unit(hash2(seed, 5u32))
+        let rs = unit(hash2(seed, 7u32))
+        let bx = 190.0 + rx * 620.0
+        let span = 860.0
+        let travel = ry * span + time * (30.0 + rs * 34.0)
+        let yy = 145.0 + travel - std.f32.floor(travel / span) * span
+        let period = 3.4 + rs * 2.8
+        let ph = rx * 7.0 + p.to_f32() * 0.9
+        let sway = 18.0 + rs * 22.0
+        let xx = bx + std.f32.sin(time * 6.2831853 / period + ph) * sway + std.f32.sin(time * 0.43 + ph * 1.7) * 8.0
+        let len = 6.2 + rs * 3.5
+        let wid = len * (0.36 + rx * 0.14)
+        let spin = if p % 2u32 == 0u32 { 1.0 } else { -1.0 }
+        let angle = time * (0.28 + rx * 0.45) * spin + ph + std.f32.sin(time * 1.3 + ph) * 0.35
+
+        let c = p % 4u32
+        let cr: f32 = if c == 0u32 { 227.0 } else if c == 1u32 { 210.0 } else if c == 2u32 { 231.0 } else { 244.0 }
+        let cg: f32 = if c == 0u32 { 182.0 } else if c == 1u32 { 147.0 } else if c == 2u32 { 179.0 } else { 230.0 }
+        let cb: f32 = if c == 0u32 { 84.0 } else if c == 1u32 { 60.0 } else if c == 2u32 { 162.0 } else { 202.0 }
+        draw_petal(mut out, w, h, xx * sx, yy * sy, angle, len * sx, wid * sx, cr, cg, cb, 0.86)
+        p = p + 1u32
+    }
+    20u32
+}
