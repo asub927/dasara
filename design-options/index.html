@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe3cd">
+<title>The Dasara Pattam · Option A, iteration 2</title>
+<meta name="description" content="Option A as the base for a live Mysuru Dasara pattam: ten leaves, seven worlds and a single-night lens, presented as an interactive study with code-painted leaves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Kannada:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<a class="skip-link" href="#directions">Skip to the working direction</a>
+
+<header class="masthead">
+  <div class="topline">
+    <span class="tag">Option A · Iteration 2</span>
+    <span class="topline-note">31 December 2026</span>
+    <a class="topline-link" href="https://kevintngo.github.io/izlune-town/" target="_blank" rel="noopener noreferrer">Reference live page</a>
+  </div>
+  <div class="masthead-grid">
+    <div class="masthead-copy">
+      <p class="eyebrow">The Dasara Pattam · Chosen direction</p>
+      <h1>Ten leaves, seven worlds, <em>two ways to look.</em></h1>
+      <p class="lede">Option A is now the base. The reviewed ten-leaf pattam gains a Worlds panel for paper, ink, pigment and ambient light, plus a single-night lens grown out of Option C. Both views share the same worlds, moods and sliders.</p>
+      <p class="status-line"><span class="status-dot" aria-hidden="true"></span> Current iteration: Option A, iteration 2. B and C stay on record as alternates. Nothing here has been built into the live canvas yet.</p>
+    </div>
+    <aside class="benchmark-card" aria-label="What the reference does">
+      <p class="card-kicker">The reference today</p>
+      <h2>One world, with a World panel.</h2>
+      <ul class="benchmark-list">
+        <li><span>Surface</span><strong>One continuous cut-open town</strong></li>
+        <li><span>Style</span><strong>7 worlds, 5 colour moods, 7 sliders</strong></li>
+        <li><span>Change</span><strong>Wet-paper wash from one world to the next</strong></li>
+        <li><span>Host</span><strong>Public GitHub Pages, static files, no backend</strong></li>
+      </ul>
+      <a class="text-link" href="https://github.com/kevintngo/izlune-town" target="_blank" rel="noopener noreferrer">Inspect the reference repository</a>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section class="floor" aria-labelledby="floor-title">
+    <div class="section-head">
+      <p class="eyebrow">Shared launch floor</p>
+      <h2 id="floor-title">What the base ships with</h2>
+      <p>These are the parts that make Option A live like the reference, before it reaches the live canvas.</p>
+    </div>
+    <div class="floor-grid">
+      <article>
+        <span class="num">01</span>
+        <h3>Public GitHub Pages</h3>
+        <p>A static site at <code>asub927.github.io/dasara/</code>, with <code>.nojekyll</code> and a live link at the top of the README.</p>
+      </article>
+      <article>
+        <span class="num">02</span>
+        <h3>One checked-in canvas</h3>
+        <p>HTML, CSS and JavaScript at the site root. No server, database, API keys or build step needed to view the page.</p>
+      </article>
+      <article>
+        <span class="num">03</span>
+        <h3>Same material rules</h3>
+        <p>All leaf art is generated in code. Blood wasm keeps the ink, wash and motes. Keyboard, reduced motion and a still fallback remain.</p>
+      </article>
+      <article>
+        <span class="num">04</span>
+        <h3>Shareable state</h3>
+        <p>World, mood, day and view live in the URL. No browser storage is needed, so a shared link opens the same scene.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="directions" id="directions" aria-labelledby="directions-title">
+    <div class="section-head">
+      <p class="eyebrow">Working direction</p>
+      <h2 id="directions-title">Option A is the base</h2>
+      <p>The sketch now carries three iteration moves: a single-night lens, worlds that grade both views, and a playable ten-night sequence. B and C remain below as recorded alternates, still switchable for comparison.</p>
+    </div>
+
+    <div class="option-tabs" role="tablist" aria-label="Design directions">
+      <button class="option-tab is-active" role="tab" id="tab-worlds" aria-selected="true" aria-controls="panel-worlds" data-option="worlds">
+        <span class="tab-letter">A</span>
+        <span class="tab-body"><strong>Worlds over the Pattam</strong><small>Pattam + Night lens · chosen base</small></span>
+        <span class="tab-badges"><span class="mini-badge recommend">Base direction</span><span class="mini-badge">Iteration 2</span></span>
+      </button>
+      <button class="option-tab" role="tab" id="tab-scroll" aria-selected="false" aria-controls="panel-scroll" data-option="scroll" tabindex="-1">
+        <span class="tab-letter">B</span>
+        <span class="tab-body"><strong>The Unrolled Procession</strong><small>Alternate on record · one long handscroll</small></span>
+        <span class="tab-badges"><span class="mini-badge">Effort L</span><span class="mini-badge">Blood heavy</span></span>
+      </button>
+      <button class="option-tab" role="tab" id="tab-lamp" aria-selected="false" aria-controls="panel-lamp" data-option="lamp" tabindex="-1">
+        <span class="tab-letter">C</span>
+        <span class="tab-body"><strong>Ten Nights, One Lamp</strong><small>Alternate on record · single-leaf ritual</small></span>
+        <span class="tab-badges"><span class="mini-badge">Effort M</span><span class="mini-badge">Story led</span></span>
+      </button>
+    </div>
+
+    <article class="option-panel is-active" id="panel-worlds" role="tabpanel" aria-labelledby="tab-worlds">
+      <div class="panel-copy">
+        <div class="panel-intro">
+          <p class="panel-kicker">Option A · Base direction, iteration 2</p>
+          <h3>Keep the pattam. Add the worlds and a night lens.</h3>
+          <p>The ten-leaf canvas stays home. A Worlds panel moves paper, ink, pigment and ambient light through one night in Mysuru. A Pattam / Night switch now opens any leaf at reading size, using the same world and mood.</p>
+        </div>
+        <div class="two-lists">
+          <div>
+            <h4>The visitor gets</h4>
+            <ul>
+              <li>Pattam shows all ten leaves at once; Night opens one leaf with its tithi, vahana, colour cue and story.</li>
+              <li>Seven worlds, from As painted to Lamplight and Vijayadashami.</li>
+              <li>Five colour moods and two live sliders for strength and warmth across both views.</li>
+              <li>Play the ten nights from the night lens, with a ten-lamp rail for jumping anywhere.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What changes in the build</h4>
+            <ul>
+              <li>Add one Worlds panel, one view switch and a shared grading pass across the grid and the night leaf.</li>
+              <li>Keep all ten leaves, tour, notes, sound and the 87-check behaviour.</li>
+              <li>Publish the existing static build to GitHub Pages after PR 2 merges.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="build-note">
+          <span class="note-label">Build shape</span>
+          <p>Low risk, then a focused slice. Grading can start as cached canvas passes in JavaScript; the night lens reuses the same leaves and day data. Once the look is agreed, Blood moves the wet-paper wash and lamp motion onto the GPU.</p>
+        </div>
+        <div class="tradeoff"><strong>Trade-off</strong> The pattam stays a grid at heart. The night lens is a mode, not a replacement, so the overview is never lost.</div>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-top">
+          <span class="demo-label">Live sketch · Option A, iteration 2</span>
+          <span class="demo-hint" id="worlds-hint">Open Worlds, then change the night.</span>
+        </div>
+        <div class="demo-frame worlds-stage" id="worlds-stage">
+          <div class="worlds-topbar">
+            <div class="demo-brand">
+              <span class="demo-brand-mark" aria-hidden="true">D</span>
+              <span><strong>DASARA</strong><small>MYSURU · TEN PAINTED NIGHTS</small></span>
+            </div>
+            <div class="worlds-top-actions">
+              <div class="view-switch" role="group" aria-label="Pattam view">
+                <button class="view-btn is-active" id="worlds-view-pattam" type="button" aria-pressed="true">Pattam</button>
+                <button class="view-btn" id="worlds-view-night" type="button" aria-pressed="false">Night</button>
+              </div>
+              <button class="demo-btn worlds-open" id="worlds-open" type="button" aria-expanded="false" aria-controls="worlds-panel">Worlds</button>
+            </div>
+          </div>
+          <div class="pattam-wrap" id="worlds-pattam">
+            <div class="pattam-grid" id="worlds-grid" role="group" aria-label="Ten code-painted leaves"></div>
+
+            <div class="night-lens" id="night-lens" role="group" aria-label="Night lens" hidden>
+              <div class="night-art">
+                <span class="night-glow" aria-hidden="true"></span>
+                <div class="night-frame" id="night-frame">
+                  <img id="night-img" alt="Day 7, Kalaratri. Code-painted pattam leaf.">
+                </div>
+              </div>
+              <div class="night-copy">
+                <p class="night-eyebrow" id="night-eyebrow">Night 07 of ten</p>
+                <h4 id="night-name">Kalaratri</h4>
+                <p class="night-kannada" id="night-kannada" lang="kn">ಕಾಳರಾತ್ರಿ</p>
+                <p class="night-tithi" id="night-tithi">Saptami · 17 October 2026</p>
+                <p class="night-lede" id="night-lede">Kalaratri is the night that does not look away. Dark-skinned and three-eyed, with hair like smoke, she carries weapons in three hands and a blessing in the fourth.</p>
+                <dl class="night-facts">
+                  <div><dt>Vahana</dt><dd id="night-vahana">Donkey</dd></div>
+                  <div><dt>Colour cue</dt><dd id="night-colour">Grey</dd></div>
+                </dl>
+                <div class="night-actions">
+                  <button class="demo-btn night-play" id="night-play" type="button" aria-pressed="false">Play the ten nights</button>
+                  <button class="demo-btn night-next" id="night-next" type="button">Next night →</button>
+                </div>
+              </div>
+              <div class="night-rail-wrap">
+                <div class="night-rail" id="night-rail" role="group" aria-label="Choose a night"></div>
+              </div>
+              <p class="sr-only" id="night-announce" aria-live="polite" aria-atomic="true"></p>
+            </div>
+
+            <div class="world-wash" id="world-wash" aria-hidden="true"></div>
+            <div class="mote-layer" id="world-motes" aria-hidden="true"></div>
+          </div>
+          <div class="worlds-bottom" id="worlds-bottom">
+            <span id="world-status">As painted</span>
+            <span class="worlds-bottom-note">Worlds change paper, ink and pigment together.</span>
+          </div>
+
+          <aside class="worlds-panel" id="worlds-panel" aria-label="Worlds" hidden>
+            <div class="worlds-panel-head">
+              <div>
+                <h4>Worlds</h4>
+                <p>Take the pattam through one night in Mysuru.</p>
+              </div>
+              <button class="icon-btn" id="worlds-close-x" type="button" aria-label="Close Worlds">×</button>
+            </div>
+            <div class="world-grid" id="world-grid" role="radiogroup" aria-label="World"></div>
+            <fieldset class="mood-field">
+              <legend>Colour</legend>
+              <div class="mood-list" id="mood-list"></div>
+            </fieldset>
+            <div class="slider-list">
+              <label for="world-strength"><span>World strength</span><output id="world-strength-out">100%</output></label>
+              <input id="world-strength" type="range" min="0" max="100" value="100" step="5">
+              <label for="world-warmth"><span>Warmth</span><output id="world-warmth-out">0</output></label>
+              <input id="world-warmth" type="range" min="-100" max="100" value="0" step="5">
+            </div>
+            <label class="motion-check"><input id="worlds-motion" type="checkbox" checked><span>Let the pattam move</span></label>
+            <div class="worlds-panel-foot">
+              <button class="demo-btn small" id="worlds-reset" type="button">Reset</button>
+              <button class="demo-btn small" id="worlds-close" type="button">Close</button>
+            </div>
+          </aside>
+        </div>
+        <p class="demo-caption">Sketch controls are live. Pattam and Night share one world, one mood and one set of sliders. The final build carries the Blood wash and lamp motion inside both views.</p>
+      </div>
+    </article>
+
+    <article class="option-panel" id="panel-scroll" role="tabpanel" aria-labelledby="tab-scroll" hidden>
+      <div class="panel-copy">
+        <div class="panel-intro">
+          <p class="panel-kicker">Alternate B · Recorded direction</p>
+          <h3>Unroll the pattam into one procession.</h3>
+          <p>Replace the five-by-two grid with a single long cloth. Ten pavilions stand along it, from dawn at Chamundi Hill to torchlight at Bannimantap. Dragging moves the camera along the festival, like walking Izlune’s street.</p>
+        </div>
+        <div class="two-lists">
+          <div>
+            <h4>The visitor gets</h4>
+            <ul>
+              <li>One continuous world, with the sky and light changing from dawn on Day 1 to torches on Day 10.</li>
+              <li>One-axis pan and zoom; nearby leaves ink in first while distant ones stay light.</li>
+              <li>Each leaf opens into a small cutaway of its day: hill, court, street or procession.</li>
+              <li>Worlds become times of day and weather along the scroll.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What changes in the build</h4>
+            <ul>
+              <li>New camera, layout and cutaway scenes. The current grid and minimap are replaced.</li>
+              <li>Ten pavilions redrawn natively in Blood, with depth and animated figures over time.</li>
+              <li>Proximity loading and a fresh performance budget for phones.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="build-note">
+          <span class="note-label">Build shape</span>
+          <p>The closest match to Izlune’s scale and ambition. It is also a second major art production, not a restyle. It would take several focused iterations to reach the quality of the current leaves.</p>
+        </div>
+        <div class="tradeoff"><strong>Trade-off</strong> The strongest sense of place, but the slowest route to a public release and the largest departure from the approved baseline.</div>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-top">
+          <span class="demo-label">Live sketch · Option B</span>
+          <span class="demo-hint">Drag the cloth or use the arrows.</span>
+        </div>
+        <div class="demo-frame scroll-stage">
+          <div class="scroll-sky" aria-hidden="true"></div>
+          <div class="scroll-head">
+            <span>THE UNROLLED PATTAM</span>
+            <span id="scroll-day-label">Day 1 · Shailaputri</span>
+          </div>
+          <div class="scroll-viewport" id="scroll-viewport" tabindex="0" role="region" aria-label="Unrolled pattam. Drag horizontally or use the arrow buttons.">
+            <div class="scroll-track" id="scroll-track"></div>
+          </div>
+          <div class="scroll-foot">
+            <div class="scroll-controls">
+              <button class="demo-btn square" id="scroll-prev" type="button" aria-label="Previous night">←</button>
+              <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+              <button class="demo-btn square" id="scroll-next" type="button" aria-label="Next night">→</button>
+            </div>
+            <div class="scroll-caption" id="scroll-caption"><strong>Day 1 · Shailaputri</strong><span>Steadiness opens the ten nights.</span></div>
+          </div>
+          <p class="sr-only" id="scroll-announce" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <p class="demo-caption">Sketch shows the one-axis composition and light progression. Final art would replace each flat leaf with an open pavilion drawn in Blood.</p>
+      </div>
+    </article>
+
+    <article class="option-panel" id="panel-lamp" role="tabpanel" aria-labelledby="tab-lamp" hidden>
+      <div class="panel-copy">
+        <div class="panel-intro">
+          <p class="panel-kicker">Alternate C · Recorded direction</p>
+          <h3>One night takes the whole stage.</h3>
+          <p>Keep all ten days, but stop showing them as a gallery. One large leaf stands in a dark pavilion while ten brass lamps along the edge choose the night. Play moves from Shailaputri to Vijayadashami and the sky warms toward the torch procession.</p>
+        </div>
+        <div class="two-lists">
+          <div>
+            <h4>The visitor gets</h4>
+            <ul>
+              <li>A single hero leaf with its name, tithi, vahana and story at reading size.</li>
+              <li>Ten lamps as the navigation, each lit in that day’s colour cue.</li>
+              <li>“Play the ten nights” for a quiet automatic sequence, pausable at any point.</li>
+              <li>A world that shifts with each night, from pale dawn to deep indigo to torch gold.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What changes in the build</h4>
+            <ul>
+              <li>Replace the overview grid with a single-stage sequence and lamp rail.</li>
+              <li>Reuse all ten paintings, notes, ink reveal and sound cues.</li>
+              <li>Use the same world and mood presets to tint each night and the pavilion around it.</li>
+              <li>Publish the same static site to GitHub Pages.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="build-note">
+          <span class="note-label">Build shape</span>
+          <p>Medium cost. The art already exists, so most of the work is choreography: lamp glow, leaf transitions, the sequence and how notes sit beside the hero leaf. A “View all ten” switch can still reach the current grid.</p>
+        </div>
+        <div class="tradeoff"><strong>Trade-off</strong> More intimate and theatrical, but it gives up the one-glance pattam unless the grid stays as a secondary view.</div>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-top">
+          <span class="demo-label">Live sketch · Option C</span>
+          <span class="demo-hint">Choose a lamp, or play the ten nights.</span>
+        </div>
+        <div class="demo-frame lamp-stage" id="lamp-stage">
+          <div class="lamp-rail" id="lamp-rail" role="group" aria-label="Choose a night"></div>
+          <div class="lamp-copy" id="lamp-copy">
+            <p class="lamp-eyebrow" id="lamp-eyebrow">Night 07 of ten</p>
+            <h4 id="lamp-name">Kalaratri</h4>
+            <p class="lamp-kannada" id="lamp-kannada" lang="kn">ಕಾಲರಾತ್ರಿ</p>
+            <p class="lamp-tithi" id="lamp-tithi">Saptami · 17 October 2026</p>
+            <p class="lamp-lede" id="lamp-lede">The dark night removes what cannot survive the light.</p>
+            <dl class="lamp-facts">
+              <div><dt>Vahana</dt><dd id="lamp-vahana">Donkey</dd></div>
+              <div><dt>Colour cue</dt><dd id="lamp-colour">Grey</dd></div>
+            </dl>
+            <div class="lamp-actions">
+              <button class="demo-btn" id="lamp-play" type="button">Play the ten nights</button>
+              <button class="demo-btn ghost" id="lamp-next" type="button">Next night →</button>
+            </div>
+          </div>
+          <div class="lamp-art">
+            <span class="lamp-halo" id="lamp-halo" aria-hidden="true"></span>
+            <img id="lamp-img" alt="">
+          </div>
+          <div class="lamp-petals" aria-hidden="true"></div>
+          <p class="sr-only" id="lamp-announce" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <p class="demo-caption">Sketch uses the real leaves and day palettes. Final scene would carry the Blood reveal and motes inside the hero frame.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="section-head">
+      <p class="eyebrow">Iteration 2</p>
+      <h2 id="compare-title">What changed with A as the base</h2>
+    </div>
+    <div class="compare-grid">
+      <article class="compare-card recommended">
+        <div class="compare-head"><span class="compare-letter">1</span><div><h3>Two lenses, one pattam</h3><p>The core move</p></div><span class="mini-badge recommend">Iteration 2</span></div>
+        <dl>
+          <div><dt>Home view</dt><dd>Pattam keeps all ten leaves in one glance, with the grid already reviewed.</dd></div>
+          <div><dt>Night view</dt><dd>One leaf opens large with tithi, vahana, colour cue and lede.</dd></div>
+          <div><dt>Entry</dt><dd>The Pattam / Night switch, or select any leaf from the grid.</dd></div>
+          <div><dt>Playback</dt><dd>Play the ten nights in order, pause at any night, or jump by lamp.</dd></div>
+          <div><dt>Storage</dt><dd>No browser storage. View, world and mood stay ready for URL state.</dd></div>
+        </dl>
+      </article>
+      <article class="compare-card">
+        <div class="compare-head"><span class="compare-letter">2</span><div><h3>Worlds travel across both</h3><p>Shared grading</p></div></div>
+        <dl>
+          <div><dt>Worlds</dt><dd>Seven presets, from As painted to Lamplight and Vijayadashami.</dd></div>
+          <div><dt>Moods</dt><dd>Five colour moods, from Sandalwood to Monochrome over the same leaves.</dd></div>
+          <div><dt>Sliders</dt><dd>World strength and warmth act on the grid and the night leaf together.</dd></div>
+          <div><dt>Panel</dt><dd>Its paper, ink, line and accent follow the selected world.</dd></div>
+          <div><dt>Change</dt><dd>Choosing a world pulses the wet-paper wash over the active view.</dd></div>
+        </dl>
+      </article>
+      <article class="compare-card">
+        <div class="compare-head"><span class="compare-letter">3</span><div><h3>A quiet nightly ritual</h3><p>Grown from C</p></div></div>
+        <dl>
+          <div><dt>Rail</dt><dd>Ten brass lamps, one per night, lit in that day’s colour cue.</dd></div>
+          <div><dt>Sequence</dt><dd>Autoplay holds each night for 3.6 seconds before moving on.</dd></div>
+          <div><dt>Finale</dt><dd>Day 10 ends the run. Play again restarts from Shailaputri.</dd></div>
+          <div><dt>Reduced motion</dt><dd>Leaves still swap instantly and lamp flames stay static.</dd></div>
+          <div><dt>Trade-off</dt><dd>The night lens stays secondary, so the overview is never lost.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="recommendation" aria-labelledby="rec-title">
+    <div>
+      <p class="eyebrow">Direction locked</p>
+      <h2 id="rec-title">A is the base. The night lens is the first feature.</h2>
+      <p>Iteration 2 keeps Option A’s shortest route to the reference: the reviewed grid, the Worlds panel and one shared grading pass. The night lens takes the most useful part of Option C without giving up the overview.</p>
+    </div>
+    <div class="rec-actions">
+      <p class="rec-next"><strong>Next implementation slice:</strong> build Worlds and the Pattam / Night switch on the live ten-leaf canvas, share world, mood and selected day across both views, verify desktop and phone, then publish the static site to GitHub Pages.</p>
+      <p class="rec-next"><strong>Still open by design:</strong> the Blood shader for wet-paper wash and lamp motion, URL state for world, mood, day and view, and the GitHub Pages launch once PR 2 merges.</p>
+    </div>
+  </section>
+
+  <section class="pages" aria-labelledby="pages-title">
+    <div class="section-head">
+      <p class="eyebrow">Going public</p>
+      <h2 id="pages-title">The GitHub Pages launch, with A as the base</h2>
+      <p>Option A changes the experience inside the same static site. The reference serves its page from GitHub Pages, and our public MIT repository can follow the same path.</p>
+    </div>
+    <div class="pages-grid">
+      <article class="page-step">
+        <span class="step-num">1</span>
+        <h3>Ship the base static site</h3>
+        <p>Put the page at the site root with <code>index.html</code>, the generated scripts and <code>.nojekyll</code>. Keep source, tests and research in the same repo.</p>
+      </article>
+      <article class="page-step">
+        <span class="step-num">2</span>
+        <h3>Turn on Pages</h3>
+        <p>Enable GitHub Pages for the chosen branch or folder. The project URL becomes <code>https://asub927.github.io/dasara/</code>.</p>
+      </article>
+      <article class="page-step">
+        <span class="step-num">3</span>
+        <h3>Make it the front door</h3>
+        <p>Add the live link and a code-drawn social preview to the README, then check the public URL in a fresh browser and on a phone.</p>
+      </article>
+    </div>
+    <div class="pages-note">
+      <strong>Current state</strong>
+      <p>PR 2 holds the live ten-leaf canvas and is still open. The current hosted preview is private. Merging and enabling GitHub Pages are separate actions that need your go-ahead.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p class="footer-title">The Dasara Pattam · Option A, iteration 2</p>
+    <p>All leaves in the sketches are drawn at runtime from the code-painted source. No supplied pictures or image files are used.</p>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/kevintngo/izlune-town" target="_blank" rel="noopener noreferrer">Izlune Town repository</a>
+    <a href="https://kevintngo.github.io/izlune-town/" target="_blank" rel="noopener noreferrer">Izlune Town live page</a>
+    <a href="https://github.com/asub927/dasara/pull/2" target="_blank" rel="noopener noreferrer">The Dasara Pattam live PR</a>
+    <a href="https://www.perplexity.ai/computer/a/the-dasara-pattam-live-PT9Nq1uSQ4m_8qXW2W7FVA" target="_blank" rel="noopener noreferrer">Current private preview</a>
+  </div>
+</footer>
+
+<script src="chapters.js"></script>
+<script src="art.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
